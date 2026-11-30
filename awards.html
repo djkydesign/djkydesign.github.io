@@ -47,7 +47,19 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:25px 34px;bor
 @media(max-width:600px){main{padding:40px 20px 64px}.awards-heading{margin-bottom:40px}.award-year-group{grid-template-columns:46px minmax(0,1fr);column-gap:16px}.award-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0}.award-name{font-size:15px}.award-organization{font-size:9px}.project-link{font-size:12px}footer{padding:22px 20px;flex-wrap:wrap}footer span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){a.award-organization,.project-link{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/home-cursor.css?v=shared-point-1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;900&display=swap"><link rel="stylesheet" href="assets/awards-strata.css?v=8"><style>.saved-geology{background:url("assets/awards-geology.png") left top / 1440px auto repeat-y;filter:none}html.day .saved-geology{filter:invert(1)}</style></head>
+<link rel="stylesheet" href="assets/home-cursor.css?v=shared-point-1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;900&display=swap"><link rel="stylesheet" href="assets/awards-strata.css?v=8"><style>.saved-geology{background:url("assets/awards-geology.png") left top / 1440px auto repeat-y;filter:none}html.day .saved-geology{filter:invert(1)}</style><style>
+/* Awards refinements: shared underline, year hierarchy and mobile rhythm. */
+#awards-list a:hover .link-tail,#awards-list a:focus-visible .link-tail{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#awards-list .link-tail{display:inline!important;white-space:nowrap}
+html:root body.strata-study[data-page]:is(body,#main-type-system) .award-year{font-size:30px!important;line-height:1.5!important}
+.strata-study .award-year::before{border-top-width:2px;top:45px}
+@media(max-width:650px){
+ .strata-study .award-year-group{row-gap:72px}
+ .strata-study .award-year::before{top:22px}
+ .strata-study .saved-geology{mask-image:linear-gradient(to right,#000 0%,#000d 60%,#0009 100%);filter:brightness(1.4)}
+ html.day .strata-study .saved-geology{filter:invert(1) contrast(1.3)}
+}
+</style></head>
 <body data-page="awards" class="strata-study">
 <a class="skip" href="#main">Skip to awards</a>
 <header class="site-header"><a class="site-brand" href="index.html"><img class="brand-graphic" src="assets/varv-compact.png" alt="VARV"></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html" aria-current="page">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="site-theme" type="button">Daylight ↗</button></div></header>
@@ -64,5 +76,5 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:25px 34px;bor
 
 
 <script src="assets/site.js"></script>
-<script src="assets/home-cursor.js?v=shared-point-1"></script><script>(()=>{const rows=[...document.querySelectorAll('.award-row')],reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;function reveal(){frame=0;for(const row of rows){const transform=getComputedStyle(row).transform,dy=transform==='none'?0:new DOMMatrixReadOnly(transform).m42,y=row.getBoundingClientRect().top-dy,t=reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.96-y)/(innerHeight*.36)));row.style.opacity=t;row.style.transform='translate('+((1-t)*-35)+'px,'+((1-t)*18)+'px)';row.style.clipPath='inset(0 '+((1-t)*18)+'% '+((1-t)*25)+'% 0)';}}function schedule(){if(!frame)frame=requestAnimationFrame(reveal)}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduced.addEventListener('change',schedule);reveal();})();</script></body>
+<script src="assets/home-cursor.js?v=shared-point-1"></script><script>(()=>{const rows=[...document.querySelectorAll('.award-row, .award-year')],reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;function reveal(){frame=0;for(const row of rows){const transform=getComputedStyle(row).transform,dy=transform==='none'?0:new DOMMatrixReadOnly(transform).m42,y=row.getBoundingClientRect().top-dy,t=reduced.matches?1:Math.max(0,Math.min(1,(innerHeight*.96-y)/(innerHeight*.36)));row.style.opacity=t;row.style.transform='translate('+((1-t)*-35)+'px,'+((1-t)*18)+'px)';row.style.clipPath='inset(0 '+((1-t)*18)+'% '+((1-t)*25)+'% 0)';}}function schedule(){if(!frame)frame=requestAnimationFrame(reveal)}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduced.addEventListener('change',schedule);reveal();})();</script></body>
 </html>
