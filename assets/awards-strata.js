@@ -1,15 +1,16 @@
 (()=>{
  const list=document.getElementById('awards-list');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let field,rows=[],frame=0;
+ let field,rows=[],frame=0,lastSize="";
+ function tint(){if(field)field.style.filter=document.documentElement.classList.contains("day")?"invert(1)":"none";}
  const terrain=document.getElementById('main');
  const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
  const noise=x=>{const i=Math.floor(x),f=x-i,t=f*f*(3-2*f);return hash(i)*(1-t)+hash(i+1)*t};
  // Individual beds vary in thickness, pinch out, and share broad geological folds.
  function paint(){
-  if(!field)return;field.replaceChildren();const w=terrain.clientWidth,h=terrain.clientHeight;
+  if(!field)return;const w=terrain.clientWidth,h=terrain.clientHeight;const size=w+":"+h;if(size===lastSize)return;lastSize=size;field.replaceChildren();tint();
   const textureWidth=1440; // Fixed geological scale; narrower canvases crop instead of squeezing.
-  const ink=document.documentElement.classList.contains('day')?'32,37,34':'224,228,222';
+  const ink='224,228,222';
   // Match geological scale to actual year positions, interpolating across boundaries.
   const origin=terrain.getBoundingClientRect().top;
   const zones=[...list.querySelectorAll('.award-year-group')].map(g=>({y:g.getBoundingClientRect().top-origin+g.clientHeight*.5,scale:({'2026':48,'2025':88,'2024':115,'2023':230,'2022':150})[g.querySelector('.award-year').textContent]||100}));
@@ -55,7 +56,7 @@
  function reveal(){frame=0;const vh=innerHeight;rows.forEach(row=>{const transform=getComputedStyle(row).transform;const dy=transform==='none'?0:new DOMMatrixReadOnly(transform).m42;const y=row.getBoundingClientRect().top-dy;const t=reduced.matches?1:Math.max(0,Math.min(1,(vh*.96-y)/(vh*.36)));row.style.opacity=t;row.style.transform=`translate(${(1-t)*-35}px,${(1-t)*18}px)`;row.style.clipPath=`inset(0 ${(1-t)*18}% ${(1-t)*25}% 0)`})}
  function schedule(){if(!frame)frame=requestAnimationFrame(reveal)}
  function setup(){if(field||!list.querySelector('.award-row'))return;rows=[...list.querySelectorAll('.award-row')];field=document.createElement('div');field.className='geology-field';field.setAttribute('aria-hidden','true');terrain.prepend(field);new ResizeObserver(()=>{paint();schedule()}).observe(terrain);paint();schedule()}
- new MutationObserver(setup).observe(list,{childList:true});setup();window.addEventListener('site-theme',paint);window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);
+ new MutationObserver(setup).observe(list,{childList:true});setup();window.addEventListener('site-theme',tint);window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);
  // Keyboard focus always exposes the focused award regardless of scroll position.
  list.addEventListener('focusin',e=>{const row=e.target.closest('.award-row');if(row){row.style.opacity=1;row.style.transform='none';row.style.clipPath='none'}});
 })();
