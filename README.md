@@ -1,22 +1,19 @@
-# Field Notes Studio
+# VARV
 
-https://yuehui-gong.github.io/
+Website: [djkydesign.github.io](https://djkydesign.github.io/)
 
 ## Current pages
-- index.html — keyword landing page
-- projects.html — day/night orbit archive
-- project.html?slug=tidal-garden — shared individual project page (nine records)
-- awards.html — awards
-- about.html — studio, team, office, and Jupi
+- `index.html` — keyword landing page
+- `projects.html` — interactive project gallery
+- `project.html` — shared individual project page
+- `awards.html` — awards
+- `about.html` — studio and team
+- `contact.html` — contact information
 
-Shared styling and theme controls live in assets/site.css and assets/site.js. Jupi lives in assets/jupi.html and appears only at the bottom of About.
+Shared styling and theme controls live in `assets/site.css` and `assets/site.js`.
 
-## Archive
-Previous published files are preserved unchanged under archive/2026-09-18/. These are historical references, not active pages.
+## Previews
+Active test pages and the `previews/` folder are retained for design experiments. Historical `archive/` files are excluded from the current main branch.
 
-## Content to review
-- Confirm studio name: unified to Field Notes Studio; the supplied orbit file used Studio Meridian.
-- Awards are sample entries, not confirmed wins.
-- About contains placeholder profiles and office/contact details.
-- Project text/images remain sample content. Most projects have few detail images; the shared template supports additional blocks.
-- No separate Thoughts or Contact page exists. Office/contact remains on About.
+## Publishing
+GitHub Pages publishes from the `main` branch, repository root.
