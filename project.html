@@ -448,6 +448,7 @@ body[data-page=project] .project-body{grid-template-columns:var(--project-text-w
 body[data-page=project] .sidebar{min-width:0;padding:40px var(--project-text-inset) 32px;overflow-y:auto;scrollbar-width:thin}
 body[data-page=project] .sidebar>*{flex-shrink:0;max-width:100%}
 body[data-page=project] .sidebar h2{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.project-subtitle{display:block;margin-top:6px;font-size:16px;font-weight:400}
 body[data-page=project] .sidebar .meta-list{width:100%;gap:10px}
 body[data-page=project] .sidebar .meta-item{max-width:100%;overflow-wrap:anywhere}
 body[data-page=project] .sidebar .project-story,body[data-page=project] #proj-desc-wrap{width:100%;max-width:none;padding-top:72px;text-align:left}
@@ -504,7 +505,7 @@ body[data-page=project] .content .project-end{border-top:0}
      ============================================================================ -->
 <script src="assets/vendor/page-flip-2.0.7.browser.js?v=20261011-physical-book-2"></script>
 <script src="assets/comic-reader.js?v=book-ratio-20261122"></script>
-<script src="assets/project-content.js?v=team-alphabetical-20261122"></script>
+<script src="assets/project-content.js?v=project-subtitle-20261206"></script>
 <script>
 (async()=>{
 const PROJECTS = await window.loadStudioProjects();
@@ -649,7 +650,14 @@ function renderProject(p){
   if(record.presentation==='reference-sheet') document.getElementById('proj-content').classList.add('reference-sheet');
   if((new URLSearchParams(location.search).get('layout') || record.layoutVariant)==='stacked-materiality') document.getElementById('proj-content').classList.add('materiality-stacked');
   document.getElementById("proj-eyebrow").textContent = p.eyebrow;
-  document.getElementById("proj-title").textContent = p.title;
+  const title = document.getElementById("proj-title");
+  title.textContent = p.title;
+  if(record.subtitle){
+    const subtitle=document.createElement('span');
+    subtitle.className='project-subtitle';
+    subtitle.textContent=record.subtitle;
+    title.append(subtitle);
+  }
   document.getElementById("proj-desc").textContent = p.description;
   document.getElementById("proj-meta").innerHTML = renderMeta(p.meta);
   if(record.webLink?.url){
@@ -682,7 +690,18 @@ function renderProject(p){
     if(hero){hero.style.height='auto';hero.alt=record.heroAlt;}
     const story=document.createElement('section'); story.className='project-story';
     const h=document.createElement('h3'); h.textContent=p.storyTitle && !p.title.endsWith(p.storyTitle) ? p.storyTitle : 'Project narrative'; story.append(h);
-    p.story.forEach(text=>{const paragraph=document.createElement('p');paragraph.textContent=text;story.append(paragraph)});
+    p.story.forEach(text=>{
+      const paragraph=document.createElement('p');
+      const phrase=record.narrativeEmphasis;
+      const parts=phrase ? text.split(phrase) : [text];
+      paragraph.append(parts[0]);
+      for(const part of parts.slice(1)){
+        const emphasis=document.createElement('em');
+        emphasis.textContent=phrase;
+        paragraph.append(emphasis,part);
+      }
+      story.append(paragraph);
+    });
     if(p.narrativePlacement==='sidebar'){
       const sidebar=document.querySelector('.sidebar');
       sidebar.classList.add('has-narrative');
