@@ -1,4 +1,4 @@
-# VARV
+# spø
 
 Website: [djkydesign.github.io](https://djkydesign.github.io/)
 
