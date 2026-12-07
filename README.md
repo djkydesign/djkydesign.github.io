@@ -1,4 +1,4 @@
-# SPO
+# SPO.
 
 Website: [djkydesign.github.io](https://djkydesign.github.io/)
 
