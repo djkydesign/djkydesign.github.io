@@ -1,0 +1,1 @@
+const studio=document.querySelector('.studio-more');studio.addEventListener('toggle',()=>{const control=studio.querySelector('summary');control.setAttribute('aria-label',studio.open?'Collapse studio introduction':'Expand studio introduction');control.querySelector('span').textContent=studio.open?'−':'+'});
