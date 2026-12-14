@@ -97,3 +97,22 @@ html:root body[data-page] .site-header .site-brand .brand-graphic{width:252px!im
 html.day body[data-page] .site-header .site-brand .brand-graphic{filter:invert(1)}
 /* Studio wordmark */
 html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand .brand-wordmark{font-family:"DM Sans",sans-serif!important;font-size:24px!important;font-weight:900!important;letter-spacing:-.06em!important;line-height:1!important;text-transform:none!important}
+
+/* Blend the supplied logo's background into the header in either theme. */
+.site-brand-logo .studio-logo {
+  display: block;
+  width: auto;
+  height: clamp(40px, 4vw, 48px);
+  filter: grayscale(1) contrast(1.4);
+}
+html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand.site-brand-logo {
+  width: auto;
+  height: auto;
+}
+html.day .site-brand-logo .studio-logo {
+  filter: grayscale(1) contrast(1.4) invert(1);
+}
+@media (max-width: 480px) {
+  :root:has(.site-brand-logo) { --nav-h: 103px; }
+  .site-header:has(.site-brand-logo) { min-height: var(--nav-h); }
+}
