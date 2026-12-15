@@ -11,3 +11,10 @@ html:root body[data-page=about]:is(body,#main-type-system) .team-person>summary{
 .team-person[open] .person-content{animation:profile-reveal .22s ease-out}
 @keyframes profile-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.team-person[open] .person-content{animation:none}.team-person>summary::before,.team-person>summary::after{transition:none}}
+/* Names remain on the left; the selected portrait and introduction sit at right. */
+.team-person>summary{padding-left:0}.team-person>summary::before,.team-person>summary::after{display:none}
+.team-accordion.team-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;max-width:none;align-items:start}.team-name-list{position:sticky;top:110px}.team-name-list button{display:block;width:100%;border:0;border-top:1px solid var(--line);padding:22px 0;background:none;color:var(--muted);text-align:left;letter-spacing:-.05em;cursor:pointer;transition:color .18s}.team-name-list button[aria-pressed=true],.team-name-list button:hover{color:var(--ink)}.team-name-list button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+html:root body[data-page=about]:is(body,#main-type-system) .team-name-list button{font-size:clamp(24px,3.06vw,68px)!important;line-height:1.15;font-weight:400}
+.team-profile-panel{min-width:0}.team-profile-panel .person-content{display:block;padding:0}.team-profile-panel .person-content img{max-width:440px;width:100%;margin:0 0 28px}.team-profile-panel .person-bio{max-width:65ch}
+@media(max-width:700px){.team-accordion.team-split{grid-template-columns:1fr;gap:32px}.team-name-list{position:static}.team-name-list button{padding:16px 0}.team-profile-panel .person-content img{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.team-name-list button{transition:none}}
