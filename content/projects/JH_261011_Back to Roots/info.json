@@ -36,27 +36,27 @@
     "Through collage, dialogue, maps, and successive landscape scenes, the book makes time part of the design. Its final chapter extends the imagined initiative into landscapes shaped by sugarcane cultivation, while leaving its economic consequences unresolved. Back to Roots asks how cultural continuity might be sustained within a changing landscape, and what responsibilities arise when remembrance becomes a continuing practice of care."
   ],
   "hero": {
-    "file": "comic-cover.jpg",
-    "alt": "Back to Roots graphic novel cover, with a red landscape strip against black",
+    "file": "comic-spread5.jpg",
+    "alt": "Back to Roots: four forest scenes shift from a flooded woodland to a bird rising above fallen trees.",
     "previews": [
       {
-        "file": "previews/hero-400.webp",
+        "file": "previews/forest-400.webp",
         "width": 400
       },
       {
-        "file": "previews/hero-800.webp",
+        "file": "previews/forest-800.webp",
         "width": 800
       },
       {
-        "file": "previews/hero-1600.webp",
+        "file": "previews/forest-1600.webp",
         "width": 1600
       },
       {
-        "file": "previews/hero-2063.webp",
-        "width": 2063
+        "file": "previews/forest-2400.webp",
+        "width": 2400
       }
     ],
-    "width": 2063,
+    "width": 4125,
     "height": 3225
   },
   "images": [],
