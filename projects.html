@@ -190,8 +190,9 @@
   .hud-info { display:none; }
   .hud-location { display:block; bottom:56px; width:auto; max-width:calc(100vw - 48px); border:0; background:none; pointer-events:none; text-shadow:0 2px 12px #000; }
   .location-label { font:10px var(--mono); letter-spacing:.18em; color:#9aa19d; margin-bottom:10px; }
-  .location-name { font:500 22px 'Space Grotesk',sans-serif; margin-bottom:9px; }
-  .location-gps { font:11px var(--mono); color:#c9ccca; letter-spacing:.04em; }
+  .location-name { font-weight:500; margin-bottom:9px; }
+  .location-gps { color:#c9ccca; }
+  html:root body[data-page=projects] #hudLocation > :is(.location-name,.location-gps) { font-size:var(--type-body,15px)!important; }
   footer { position:absolute; bottom:0; width:100%; }
   .globe-wrap .marker .core { width:7px; height:7px; background:#fff; border:2px solid #171819; box-shadow:0 0 0 1px #fff9; }
   .globe-wrap .marker.active { z-index:10; }
@@ -199,7 +200,7 @@
   .globe-wrap .marker .ring { width:32px; height:32px; border:1.5px solid #fff; box-shadow:0 0 0 1px #0009; }
   .marker-label { position:absolute; left:24px; top:-11px; white-space:nowrap; padding:5px 8px; background:#08090cce; border:1px solid #ffffff35; color:#fff; font:10px var(--mono); letter-spacing:.06em; opacity:0; }
   .marker.active .marker-label { opacity:1; }
-  @media(max-width:640px) { .gallery-section{height:60vh;} .hud-location{left:24px;bottom:48px;} .location-name{font-size:18px;} .location-gps{font-size:10px;} .caption .loc{font-size:11px;} }
+  @media(max-width:640px) { .gallery-section{height:60vh;} .hud-location{left:24px;bottom:48px;} .caption .loc{font-size:11px;} }
   @media(prefers-reduced-motion:reduce) { .card-frame,.marker .ring {transition:none;} }
 
 
@@ -312,8 +313,8 @@ html.day .globe-wrap .marker.active .ring{border-color:#355508;box-shadow:0 0 0 
 /* Keep mobile location and project count below the complete navigation. */
 @media(max-width:640px){
   .hud-location{top:var(--projects-hud-top,calc(var(--nav-h,88px) + 16px));bottom:auto;left:24px;right:auto;max-width:calc(100vw - 136px)}
-  .location-name{font-size:16px;line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
-  .location-gps{font-size:10px;line-height:1.4}
+  .location-name{line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
+  .location-gps{line-height:1.4}
   .eyebrow-row{top:var(--projects-hud-top,calc(var(--nav-h,88px) + 16px));left:0;right:0;width:auto;padding:0 24px}
   .eyebrow-row .count{flex:none;white-space:nowrap}
 }
