@@ -470,7 +470,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     gl.attachShader(program, shader(gl.VERTEX_SHADER,
       'attribute vec2 position; varying vec2 uv; void main(){uv=position;gl_Position=vec4(position,0.,1.);}'));
     gl.attachShader(program, shader(gl.FRAGMENT_SHADER,
-      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nuniform sampler2D landMask;\nuniform float maskReady;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nfloat nightLandAt(vec2 p){vec2 pos=vec2(fract(p.x),clamp(p.y,0.,1.));return mix(landAt(pos),texture2D(landMask,pos).r,maskReady);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float nightLand=nightLandAt(map);\n float nightEdge=abs(nightLand-nightLandAt(map+vec2(.0007,0.)))+abs(nightLand-nightLandAt(map+vec2(0.,.0014)));\n float nightTerrain=nightLand*(.10+.19*gray)*(.42+.58*grain);\n float nightParticles=point*mix(.045,.34,nightLand);\n float nightBeacons=point*step(.975,density)*nightLand*.85;\n float value=nightTerrain+nightParticles+nightBeacons+nightEdge*.21+lines+limb;\n float dayValue=.035+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*.09;\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
+      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float nightLight=mix(.54,.80,light);\n float nightTerrain=land*(.025+pow(gray,.7)*nightLight*.72)*(.30+.70*grain);\n float nightParticles=point*mix(.045,.16+nightLight*.32,land);\n float nightCoast=edge*(.09+.25*nightLight);\n float value=nightTerrain+nightParticles+beacons+nightCoast+lines+limb;\n float dayValue=.035+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*.09;\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
@@ -480,25 +480,6 @@ html.day body[data-page=projects] #universe-background{display:none}
     gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
     angle = gl.getUniformLocation(program,'longitude'); tilt = gl.getUniformLocation(program,'latitude');
     daylight = gl.getUniformLocation(program,'daylight');
-    // Natural Earth land polygons keep dark satellite pixels from reading as ocean.
-    var maskReady = gl.getUniformLocation(program,'maskReady');
-    gl.uniform1i(gl.getUniformLocation(program,'landMask'),1);
-    var maskTexture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D,maskTexture);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.activeTexture(gl.TEXTURE0);
-    var maskImage = new Image();
-    maskImage.onload = function(){
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D,maskTexture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,maskImage);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.uniform1f(maskReady,1);
-      drawEarth(earthLon);
-    };
-    maskImage.src='assets/globe-land-mask.png';
     var texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
