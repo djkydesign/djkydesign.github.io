@@ -182,7 +182,7 @@
   .gallery-section { flex:0 0 auto; height:62vh; }
   .track { overflow:hidden; touch-action:pan-y; user-select:none; perspective:1400px; }
   .card-frame { display:block; position:relative; transition:box-shadow .3s; }
-  .card.is-selected .card-frame { box-shadow:0 0 0 2px #eeece5,0 16px 45px #0009; }
+  .card.is-selected .card-frame { box-shadow:0 0 0 2px var(--accent),0 16px 45px #0009; }
   .card.is-selected .card-name { color:#fff; }
   .card:focus-visible { outline:1px solid #fff; outline-offset:8px; }
   .caption { text-align:center; padding:12px 20px 0; }
@@ -271,7 +271,7 @@ html:not(.day){color-scheme:dark}
 html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4px 10px;background:transparent;box-shadow:none}
 .day .ring-outer{border-color:#20252220}.day .crosshair-v,.day .crosshair-h{background:#20252212}
 .day .tick-right{background:repeating-linear-gradient(to bottom,#20252260 0 1px,transparent 1px 11px)}.day .tick-bottom{background:repeating-linear-gradient(to right,#20252250 0 1px,transparent 1px 15px)}
-.day .card.is-selected .card-name{color:var(--ink)}.day .card.is-selected .card-frame{box-shadow:0 0 0 2px var(--ink),0 16px 45px #0002}.day .card:focus-visible{outline-color:var(--ink)}
+.day .card.is-selected .card-name{color:var(--ink)}.day .card.is-selected .card-frame{box-shadow:0 0 0 2px var(--accent),0 16px 45px #0002}.day .card:focus-visible{outline-color:var(--ink)}
 .day .hud-location{text-shadow:none}.day .location-label,.day .location-gps{color:var(--ink-dim)}
 .day .globe-wrap .marker .core,.day .globe-wrap .marker.active .core{background:#202522;border-color:#fff;box-shadow:0 0 0 1px #20252280}.day .globe-wrap .marker .ring{border-color:#202522;box-shadow:none}.day .marker-label{background:#fffffff0;color:#202522;border-color:#20252235}
 @media(hover:hover) and (pointer:fine){html.day,html.day body,html.day body *{cursor:auto!important}html.day button,html.day a,html.day .card{cursor:pointer!important}}
