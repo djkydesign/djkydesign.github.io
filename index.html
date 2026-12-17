@@ -46,6 +46,10 @@ nav{position:absolute;top:0;left:0;right:0;height:58px;display:flex;justify-cont
 .project-photo a{display:block;width:100%;height:100%;color:inherit;pointer-events:none}
 #project-photos.visible .project-photo a{pointer-events:auto}
 .project-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:24px 12px 10px;background:linear-gradient(transparent,#0009);color:white;font-size:10px}
+/* Draw the same monochrome arrow on every platform. */
+.project-photo-arrow{display:inline-block;position:relative;width:.75em;height:.75em;margin-inline-start:.35em;vertical-align:.02em}
+.project-photo-arrow::before{content:'';position:absolute;left:50%;top:50%;width:90%;border-top:1px solid currentColor;transform:translate(-50%,-50%) rotate(-45deg)}
+.project-photo-arrow::after{content:'';position:absolute;top:.1em;right:.1em;width:.34em;height:.34em;border-top:1px solid currentColor;border-right:1px solid currentColor}
 @media(prefers-reduced-motion:reduce){.project-photo{transition:none}}
 /* Keywords draw above photos; the stage handles word hits before following links. */
 #kw-canvas{z-index:21;pointer-events:none}
@@ -254,7 +258,11 @@ function showPhotos(n){
   }
   img.src=p.image;
   if(img.complete) fitPhoto();
-  const c=document.createElement('figcaption');c.textContent=p.title+' · View project ↗';
+  const c=document.createElement('figcaption');c.textContent=p.title+' · View project';
+  const arrow=document.createElement('span');
+  arrow.className='project-photo-arrow';
+  arrow.setAttribute('aria-hidden','true');
+  c.appendChild(arrow);
   link.append(img);f.append(link,c);c.style.pointerEvents='none';photoLayer.append(f);
  });
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(generation===photoGeneration){photoLayer.inert=false;photoLayer.classList.add('visible');}}));
