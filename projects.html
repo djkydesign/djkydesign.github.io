@@ -322,23 +322,6 @@ html.day .globe-wrap .marker.active .ring{border-color:#355508;box-shadow:0 0 0 
 body[data-page=projects] #universe-background{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
 html.day body[data-page=projects] #universe-background{display:none}
 </style>
-<style>
-.project-opening :is(#track,.globe-stage,.ring-outer,.crosshair-v,.crosshair-h,.caption,.hud-location,.eyebrow-row,#universe-background){
-  opacity:0!important;
-  transition:opacity 290ms ease-out 65ms!important;
-  pointer-events:none!important;
-}
-.project-opening .opening-source{visibility:hidden}
-.project-opening-cover{
-  position:fixed;
-  z-index:1000;
-  object-fit:cover;
-  pointer-events:none;
-  transform-origin:center;
-  border-radius:3px;
-  box-shadow:0 0 0 2px var(--accent),0 16px 45px #0004;
-}
-</style>
 </head>
 <body data-page="projects">
 
@@ -422,70 +405,6 @@ html.day body[data-page=projects] #universe-background{display:none}
 
   var CARD_W = 200, GAP = 60, STEP = CARD_W + GAP;
 
-  let openingCover = null;
-  let openingCard = null;
-  let openingAnimation = null;
-  let openingTimeout = 0;
-
-  function clearProjectOpening() {
-    clearTimeout(openingTimeout);
-    if (openingAnimation) openingAnimation.cancel();
-    if (openingCover) openingCover.remove();
-    if (openingCard) openingCard.classList.remove('opening-source');
-    document.body.classList.remove('project-opening');
-    openingCover = openingCard = openingAnimation = null;
-  }
-
-  function openProject(card, slug) {
-    if (openingCover) return;
-    const url = 'project.html?slug=' + encodeURIComponent(slug);
-    const source = card.querySelector('img');
-    const bounds = card.querySelector('.card-frame').getBoundingClientRect();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        !source.naturalWidth || !bounds.width || !bounds.height ||
-        typeof source.animate !== 'function') {
-      location.assign(url);
-      return;
-    }
-
-    openingCard = card;
-    openingCover = new Image();
-    openingCover.src = source.currentSrc || source.src;
-    openingCover.alt = '';
-    openingCover.setAttribute('aria-hidden', 'true');
-    openingCover.className = 'project-opening-cover';
-    const crop = getComputedStyle(source);
-    Object.assign(openingCover.style, {
-      left: bounds.left + 'px',
-      top: bounds.top + 'px',
-      width: bounds.width + 'px',
-      height: bounds.height + 'px',
-      objectFit: crop.objectFit,
-      objectPosition: crop.objectPosition,
-      background: getComputedStyle(card.querySelector('.card-frame')).backgroundColor
-    });
-    document.body.appendChild(openingCover);
-    openingCard.classList.add('opening-source');
-    document.body.classList.add('project-opening');
-
-    const scale = Math.min(1.85, innerWidth * .68 / bounds.width, innerHeight * .68 / bounds.height);
-    const x = innerWidth * .53 - (bounds.left + bounds.width / 2);
-    const y = innerHeight * .48 - (bounds.top + bounds.height / 2);
-    openingAnimation = openingCover.animate([
-      {transform:'perspective(1100px) translate(0,0) rotateY(0deg) scale(1)'},
-      {transform:`perspective(1100px) translate(${x * .65}px,${y * .65}px) rotateY(-7deg) scale(${1 + (scale - 1) * .65})`,offset:.55},
-      {transform:`perspective(1100px) translate(${x}px,${y}px) rotateY(0deg) scale(${scale})`}
-    ],{duration:440,easing:'cubic-bezier(.22,.62,.32,1)',fill:'forwards'});
-    function navigate() {
-      clearTimeout(openingTimeout);
-      if (openingCover) location.assign(url);
-    }
-    openingAnimation.finished.then(navigate, () => {});
-    openingTimeout = setTimeout(navigate, 560);
-  }
-
-  window.addEventListener('pageshow', clearProjectOpening);
-
   projects.forEach(function(p, i){
     var card = document.createElement('button');
     card.className = 'card';
@@ -507,7 +426,7 @@ html.day body[data-page=projects] #universe-background{display:none}
       var keyboardActivation=e.detail===0;
       if(!keyboardActivation && didDrag) return;
       if(centeredProjectIndex()===i && (keyboardActivation || pointerCenteredIndex===i)){
-        openProject(card, p.slug);
+        location.href='project.html?slug='+encodeURIComponent(p.slug);
         return;
       }
       finishEntrance();clearTimeout(snapTimer);
