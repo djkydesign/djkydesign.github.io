@@ -325,7 +325,7 @@ html.day body[data-page=projects] #universe-background{display:none}
 <style>
 .project-opening :is(#track,.globe-stage,.ring-outer,.crosshair-v,.crosshair-h,.caption,.hud-location,.eyebrow-row,#universe-background){
   opacity:0!important;
-  transition:opacity 340ms ease-out!important;
+  transition:opacity 290ms ease-out 65ms!important;
   pointer-events:none!important;
 }
 .project-opening .opening-source{visibility:hidden}
@@ -468,21 +468,20 @@ html.day body[data-page=projects] #universe-background{display:none}
     openingCard.classList.add('opening-source');
     document.body.classList.add('project-opening');
 
-    const scale = Math.min(2.25, innerWidth * .68 / bounds.width, innerHeight * .7 / bounds.height);
-    const x = innerWidth / 2 - (bounds.left + bounds.width / 2);
-    const y = innerHeight / 2 - (bounds.top + bounds.height / 2);
+    const scale = Math.min(1.85, innerWidth * .68 / bounds.width, innerHeight * .68 / bounds.height);
+    const x = innerWidth * .53 - (bounds.left + bounds.width / 2);
+    const y = innerHeight * .48 - (bounds.top + bounds.height / 2);
     openingAnimation = openingCover.animate([
-      {transform:'perspective(1000px) translate(0,0) rotateY(0deg) scale(1)',opacity:1},
-      {transform:`perspective(1000px) translate(${x + Math.min(32,innerWidth * .05)}px,${y * .6}px) rotateY(-16deg) scale(${1 + (scale - 1) * .62})`,opacity:1,offset:.48},
-      {transform:`perspective(1000px) translate(${x}px,${y}px) rotateY(0deg) scale(${scale})`,opacity:1,offset:.8},
-      {transform:`perspective(1000px) translate(${x}px,${y}px) rotateY(0deg) scale(${scale})`,opacity:0}
-    ],{duration:560,easing:'cubic-bezier(.25,.65,.25,1)',fill:'forwards'});
+      {transform:'perspective(1100px) translate(0,0) rotateY(0deg) scale(1)'},
+      {transform:`perspective(1100px) translate(${x * .65}px,${y * .65}px) rotateY(-7deg) scale(${1 + (scale - 1) * .65})`,offset:.55},
+      {transform:`perspective(1100px) translate(${x}px,${y}px) rotateY(0deg) scale(${scale})`}
+    ],{duration:440,easing:'cubic-bezier(.22,.62,.32,1)',fill:'forwards'});
     function navigate() {
       clearTimeout(openingTimeout);
       if (openingCover) location.assign(url);
     }
     openingAnimation.finished.then(navigate, () => {});
-    openingTimeout = setTimeout(navigate, 680);
+    openingTimeout = setTimeout(navigate, 560);
   }
 
   window.addEventListener('pageshow', clearProjectOpening);
