@@ -184,8 +184,6 @@
   .card-frame { display:block; position:relative; transition:box-shadow .3s; }
   .card.is-selected .card-frame { box-shadow:0 0 0 2px #eeece5,0 16px 45px #0009; }
   .card.is-selected .card-name { color:#fff; }
-  .card-frame::after { content:'Selected'; position:absolute; top:12px; left:12px; padding:6px 9px; background:#eeece5; color:#101114; font:10px var(--mono); letter-spacing:.12em; opacity:0; transition:opacity .2s; }
-  .card.is-selected .card-frame::after { opacity:1; }
   .card:focus-visible { outline:1px solid #fff; outline-offset:8px; }
   .caption { text-align:center; padding:12px 20px 0; }
   .caption .loc { justify-content:center; }
@@ -202,7 +200,7 @@
   .marker-label { position:absolute; left:24px; top:-11px; white-space:nowrap; padding:5px 8px; background:#08090cce; border:1px solid #ffffff35; color:#fff; font:10px var(--mono); letter-spacing:.06em; opacity:0; }
   .marker.active .marker-label { opacity:1; }
   @media(max-width:640px) { .gallery-section{height:60vh;} .hud-location{left:24px;bottom:48px;} .location-name{font-size:18px;} .location-gps{font-size:10px;} .caption .loc{font-size:11px;} }
-  @media(prefers-reduced-motion:reduce) { .card-frame,.card-frame::after,.marker .ring {transition:none;} }
+  @media(prefers-reduced-motion:reduce) { .card-frame,.marker .ring {transition:none;} }
 
 
   /* Reference: silver stippled terrain on a black, full-sphere display. */
@@ -259,7 +257,6 @@
   .card { width:clamp(110px,min(14vw,calc((100vh - var(--globe-size)*.42 - 260px)/1.25)),176px); }
   .card-name { font-size:13px; }
   .card-type { font-size:11px; }
-  .card-frame::after { top:8px; left:8px; font-size:9px; padding:5px 7px; }
 
   /* Glowing point cursor with a centered click hotspot. */
   @media (hover:hover) and (pointer:fine) {
@@ -273,7 +270,7 @@ html:not(.day){color-scheme:dark}
 html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4px 10px;background:#fff;border-radius:3px;box-shadow:0 1px 5px #20252216}
 .day .ring-outer{border-color:#20252220}.day .crosshair-v,.day .crosshair-h{background:#20252212}
 .day .tick-right{background:repeating-linear-gradient(to bottom,#20252260 0 1px,transparent 1px 11px)}.day .tick-bottom{background:repeating-linear-gradient(to right,#20252250 0 1px,transparent 1px 15px)}
-.day .card.is-selected .card-name{color:var(--ink)}.day .card.is-selected .card-frame{box-shadow:0 0 0 2px var(--ink),0 16px 45px #0002}.day .card-frame::after{background:var(--ink);color:#fff}.day .card:focus-visible{outline-color:var(--ink)}
+.day .card.is-selected .card-name{color:var(--ink)}.day .card.is-selected .card-frame{box-shadow:0 0 0 2px var(--ink),0 16px 45px #0002}.day .card:focus-visible{outline-color:var(--ink)}
 .day .hud-location{text-shadow:none}.day .location-label,.day .location-gps{color:var(--ink-dim)}
 .day .globe-wrap .marker .core,.day .globe-wrap .marker.active .core{background:#202522;border-color:#fff;box-shadow:0 0 0 1px #20252280}.day .globe-wrap .marker .ring{border-color:#202522;box-shadow:none}.day .marker-label{background:#fffffff0;color:#202522;border-color:#20252235}
 @media(hover:hover) and (pointer:fine){html.day,html.day body,html.day body *{cursor:auto!important}html.day button,html.day a,html.day .card{cursor:pointer!important}}
@@ -292,7 +289,7 @@ html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4
 .hud-location{display:block!important}
 /* Crop the triptych gutters out of this project's portrait preview only. */
 .card[data-project="YG_261002_Berlin_2026"] .card-frame img{transform:scale(1.24);transform-origin:center}
-/* Leave the upper black margin clear for the Selected label. */
+/* Preserve the full four-panel artwork in the carousel. */
 .card[data-project="JH_261011_Back to Roots"] .card-frame img{object-fit:contain;object-position:50% 62%;background:#000}
 </style>
 <link rel="stylesheet" href="assets/site.css?v=spo-logo-20261213"><style>
@@ -307,7 +304,6 @@ html.day .globe-wrap .marker .ring{border-color:#c0ed65;}
 /* Reviewed project selection and Daylight locator refinements. */
 html.day .globe-wrap .marker.active .ring{border-color:#355508;box-shadow:0 0 0 1px #35550840,0 0 8px #c0ed6540;}
 .card.is-selected .card-frame img{filter:none}
-html .card.is-selected .card-frame::after{background:#111;color:#fff}
 @media(hover:hover) and (pointer:fine){
   html .card.is-selected .card-frame:hover,html.day .card.is-selected .card-frame:hover{box-shadow:0 0 0 3px var(--accent),0 16px 45px #0003}
   html .card.is-selected .card-frame:hover::after{background:var(--accent);color:#202522}
@@ -473,7 +469,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     gl.attachShader(program, shader(gl.VERTEX_SHADER,
       'attribute vec2 position; varying vec2 uv; void main(){uv=position;gl_Position=vec4(position,0.,1.);}'));
     gl.attachShader(program, shader(gl.FRAGMENT_SHADER,
-      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float value=terrain+particles+beacons+coast+lines+limb;\n float dayValue=.035+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*.09;\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
+      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float nightLight=mix(.54,.80,light);\n float nightTerrain=land*(.025+pow(gray,.7)*nightLight*.72)*(.30+.70*grain);\n float nightParticles=point*mix(.045,.16+nightLight*.32,land);\n float nightCoast=edge*(.09+.25*nightLight);\n float value=nightTerrain+nightParticles+beacons+nightCoast+lines+limb;\n float dayValue=.035+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*.09;\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
