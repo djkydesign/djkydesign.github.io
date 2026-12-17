@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPO+ — Shared Globe Sketch</title>
 <meta name="robots" content="noindex">
+<script>
+  if (new URLSearchParams(location.search).get('finish') === 'light') {
+    document.documentElement.classList.add('light-globe');
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -269,6 +274,10 @@
 html.day{--bg:#fff;--ink:#202522;--ink-dim:#59625c;--ink-faint:#69716c;--line:rgba(20,30,25,.18);--land-dim:rgba(20,30,25,.5);--land-bright:rgba(20,30,25,.85);--ocean-dot:rgba(20,30,25,.16);--grid-dot:rgba(20,30,25,.26);color-scheme:light}
 html:not(.day){color-scheme:dark}
 .day .globe-wrap{background:#000}
+html.light-globe .globe-wrap{background:#fff}
+html.light-globe #earthCanvas{filter:invert(1)}
+html.light-globe .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4px 10px;color:#202522;background:#fff;border-radius:3px;text-shadow:none}
+html.light-globe:not(.day) .hud-location{background:#050608e8;padding:5px 10px}
 html.day .caption .name{color:#eeece5;text-shadow:0 1px 5px #000}
 .day .ring-outer{border-color:#20252220}.day .crosshair-v,.day .crosshair-h{background:#20252212}
 .day .tick-right{background:repeating-linear-gradient(to bottom,#20252260 0 1px,transparent 1px 11px)}.day .tick-bottom{background:repeating-linear-gradient(to right,#20252250 0 1px,transparent 1px 15px)}
@@ -471,7 +480,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     gl.attachShader(program, shader(gl.VERTEX_SHADER,
       'attribute vec2 position; varying vec2 uv; void main(){uv=position;gl_Position=vec4(position,0.,1.);}'));
     gl.attachShader(program, shader(gl.FRAGMENT_SHADER,
-      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float nightLight=mix(.54,.80,light);\n float nightTerrain=land*(.025+pow(gray,.7)*nightLight*.72)*(.30+.70*grain);\n float nightParticles=point*mix(.045,.16+nightLight*.32,land);\n float nightCoast=edge*(.09+.25*nightLight);\n float value=nightTerrain+nightParticles+beacons+nightCoast+lines+limb;\n float dayValue=.035+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*.09;\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
+      "precision highp float;\nvarying vec2 uv;\nuniform sampler2D surface;\nuniform float longitude;\nuniform float latitude;\nuniform float daylight;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat landAt(vec2 p){vec3 c=texture2D(surface,vec2(fract(p.x),clamp(p.y,0.,1.))).rgb;return smoothstep(-.025,.025,max(c.r,c.g)-c.b);}\nvoid main(){\n float r=dot(uv,uv);if(r>1.)discard;\n vec3 n=vec3(uv,sqrt(1.-r));\n vec3 world=vec3(n.x,n.y*cos(latitude)+n.z*sin(latitude),n.z*cos(latitude)-n.y*sin(latitude));\n vec2 map=vec2(fract((atan(world.x,world.z)+longitude)/6.2831853+.5),.5-asin(world.y)/3.14159265);\n vec3 rgb=texture2D(surface,map).rgb;\n float land=landAt(map);\n float gray=dot(rgb,vec3(.2126,.7152,.0722));\n float light=pow(max(dot(n,normalize(vec3(-.7,1.,.65))),0.),1.7);\n float grain=hash(floor(map*vec2(2400.,1200.)));\n vec2 cell=map*vec2(500.,250.);\n float point=1.-smoothstep(.09,.24,length(fract(cell)-.5));\n float density=hash(floor(cell));\n float edge=abs(land-landAt(map+vec2(.0007,0.)))+abs(land-landAt(map+vec2(0.,.0014)));\n float terrain=land*(.025+pow(gray,.7)*light*.72)*(.30+.70*grain);\n float particles=point*mix(.045, .16+light*.32,land);\n float beacons=point*step(.975,density)*land*.85;\n vec2 grid=abs(fract(map*vec2(72.,36.))-.5);\n float lines=(1.-smoothstep(.005,.025,min(grid.x,grid.y)))*.023;\n float coast=edge*(.09+.25*light);\n float limb=pow(1.-n.z,5.)*(.015+.06*light);\n float nightLight=mix(.54,.80,light);\n float nightTerrain=land*(.025+pow(gray,.7)*nightLight*.72)*(.30+.70*grain);\n float nightParticles=point*mix(.045,.16+nightLight*.32,land);\n float nightCoast=edge*(.09+.25*nightLight);\n float value=nightTerrain+nightParticles+beacons+nightCoast+lines+limb;\n float dayValue=mix(.016,.035,land)+land*.15+terrain*1.05+particles*.67+beacons*.67+coast*1.3+lines*.65+pow(1.-n.z,3.)*mix(.07,.09,land);\n value=mix(value,dayValue,daylight);\n gl_FragColor=vec4(vec3(value),1.-smoothstep(.997,1.,r));\n}"));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
@@ -522,7 +531,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     if(latitude !== undefined) earthTilt=latitude;
     var cameraLat = earthTilt*Math.PI/180;
     earthLon=lon;
-    if(gl && earthReady){gl.uniform1f(angle,lon*Math.PI/180);gl.uniform1f(tilt,cameraLat);gl.uniform1f(daylight,0);gl.drawArrays(gl.TRIANGLES,0,6);}
+    if(gl && earthReady){gl.uniform1f(angle,lon*Math.PI/180);gl.uniform1f(tilt,cameraLat);gl.uniform1f(daylight,document.documentElement.classList.contains('light-globe')?1:0);gl.drawArrays(gl.TRIANGLES,0,6);}
     projects.forEach(function(p,i){
       if(!markers[i]) return;
       var lat=p.lat*Math.PI/180, delta=(p.lon-lon)*Math.PI/180;
