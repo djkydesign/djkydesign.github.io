@@ -637,12 +637,15 @@ html.day body[data-page=projects] #universe-background{display:none}
   track.addEventListener('pointermove',function(e){
     if(!dragging)return;
     var dx=e.clientX-dragStartX, now=performance.now();
-    if(Math.abs(dx)>5){didDrag=true;track.classList.add('grabbing');track.setPointerCapture(e.pointerId);}
+    if(!didDrag && Math.abs(dx)>5){didDrag=true;track.classList.add('grabbing');track.setPointerCapture(e.pointerId);}
     velocity=.5*velocity+.5*(lastX-e.clientX)/Math.max(1,now-lastMoveTime);
     lastX=e.clientX;lastMoveTime=now;
     if(didDrag)targetScroll=clamp(dragStartTarget-dx,0,maxScroll);
   });
   function endDrag(e){
+    // Touch capture transfers from a card to the track after the drag threshold.
+    // The card's bubbling capture-loss event must not end the track's gesture.
+    if(e.type==='lostpointercapture' && e.target!==track)return;
     if(!dragging)return;dragging=false;track.classList.remove('grabbing');
     if(didDrag){if(e.type==='pointercancel'||performance.now()-lastMoveTime>100)velocity=0;
       targetScroll=clamp(targetScroll+clamp(velocity*170,-STEP*1.5,STEP*1.5),0,maxScroll);snap();}
