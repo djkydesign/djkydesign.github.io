@@ -21,7 +21,7 @@ Coordinates use [longitude, latitude]. Regional and city-level points are repres
 | Folding Angel’s Knoll | Angel’s Knoll, Los Angeles, California | United States | [-118.2509, 34.0513] | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |
 | Trail for Healing the Burn: An Interpretive Network Supporting Post-Fire Recovery | Plumas County, California | United States | [-120.951, 40.139] | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |
 | Whispers Beyond the Looking Glass | Chaumont-sur-Loire | France | [1.18266, 47.47811] | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |
-| Leaving Traces | - | - | None | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |
+| Leaving Traces | ChesLen Preserve, Chester County, PA | United States | [-75.7233, 39.9213] | [Preserve reference point](https://mapcarta.com/W151791287) |
 | From Ruins to Roots | Kharkiv | Ukraine | [36.318506, 50.009269] | station reference point |
 | From Separation to Ambiguity | New Orleans, Louisiana | United States | [-90.07247, 29.94333] | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |
 | The Latent Ground: Restaging Tilla-Durieux Park for Ecological Emergence | Berlin | Germany | [13.376, 52.506] | Existing project coordinate; city/region consistency checked, exact site boundary not independently verified |

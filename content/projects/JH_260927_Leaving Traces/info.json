@@ -3,10 +3,16 @@
   "title": "Leaving Traces",
   "shortTitle": "Leaving Traces",
   "location": {
-    "site": "-",
+    "site": "ChesLen Preserve",
     "city": "Chester County, PA",
-    "country": "-",
-    "coordinates": null
+    "country": "United States",
+    "showSiteOnMap": true,
+    "coordinates": [
+      -75.7233,
+      39.9213
+    ],
+    "coordinatePrecision": "preserve reference point",
+    "coordinateSource": "https://mapcarta.com/W151791287"
   },
   "year": 2023,
   "type": "-",

@@ -245,6 +245,8 @@
   .eyebrow-row { position:fixed; top:86px; left:0; width:100%; z-index:20; pointer-events:none; }
   .stage { position:absolute; inset:0; height:100vh; perspective:none; z-index:15; }
   .track { position:absolute; inset:0; height:100%; perspective:none; padding:0!important; }
+  /* Focusing a distant marker or card must not scroll the globe or its orbit. */
+  body, .track { overflow:clip; }
   .card { position:absolute; left:50%; top:0; margin:0; transform-origin:center; }
   .card:last-child { margin:0; }
   .card-frame img { filter:grayscale(1) contrast(1.08); transition:filter .4s ease; }
@@ -368,7 +370,7 @@ html.day body[data-page=projects] #universe-background{display:none}
 
 
 
-<script src="assets/project-content.js?v=responsive-covers-1"></script>
+<script src="assets/project-content.js?v=map-label-1"></script>
 <script>
 (async function(){
 
@@ -381,7 +383,8 @@ html.day body[data-page=projects] #universe-background{display:none}
     var coordinates=Array.isArray(p.coords)?p.coords:[];
     var position={lon:coordinates[0],lat:coordinates[1]};
     if(!hasCoordinates(position)) position={lon:null,lat:null};
-    return {name:p.shortTitle,city:p.city,country:p.country,loc:p.loc,type:p.type,...position,seed:p.slug,img:p.img,heroPreviews:p.heroPreviews,heroWidth:p.heroWidth,heroHeight:p.heroHeight,slug:p.slug};
+    // A site marker names the site on the globe and its region beside the GPS readout.
+    return {name:p.shortTitle,city:p.city,mapLabel:p.mapSite||p.city,country:p.country,loc:p.mapSite ? p.city : p.loc,type:p.type,...position,seed:p.slug,img:p.img,heroPreviews:p.heroPreviews,heroWidth:p.heroWidth,heroHeight:p.heroHeight,slug:p.slug};
   }));
   function cameraPosition(index){
     if(hasCoordinates(projects[index])) return projects[index];
@@ -410,7 +413,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     card.className = 'card';
     card.dataset.project = p.slug;
     card.type = 'button';
-    card.setAttribute('aria-label', p.name + ', ' + p.city);
+    card.setAttribute('aria-label', p.name + ', ' + p.mapLabel);
     var img = p.img;
     card.innerHTML =
       '<p class="card-type">'+p.type+'</p>' +
@@ -502,7 +505,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     projects.forEach(function(p,i){
       if(!hasCoordinates(p)){markers.push(null);return;}
       var m=document.createElement('button'); m.className='marker';m.type='button';
-      m.setAttribute('aria-label','Select '+p.name+', '+p.city);m.title=p.name;
+      m.setAttribute('aria-label','Select '+p.name+', '+p.mapLabel);m.title=p.name;
       m.addEventListener('click',function(e){
         finishEntrance();clearTimeout(snapTimer);didDrag=false;
         // Nearby dots can overlap at globe scale: repeated clicks cycle those projects.
@@ -513,7 +516,8 @@ html.day body[data-page=projects] #universe-background{display:none}
         targetScroll=(e.detail===0?i:nearby[(selected+1)%nearby.length])*STEP;
       });
       m.addEventListener('wheel',function(e){e.preventDefault();track.dispatchEvent(new WheelEvent('wheel',{deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode,cancelable:true}));},{passive:false});
-      m.innerHTML='<span class="ring"></span><span class="core"></span><span class="marker-label">'+p.city+'</span>';
+      m.innerHTML='<span class="ring"></span><span class="core"></span><span class="marker-label"></span>';
+      m.querySelector('.marker-label').textContent=p.mapLabel;
       layer.appendChild(m); markers.push(m);
     });
   }
