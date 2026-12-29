@@ -1,5 +1,3 @@
-const studio=document.querySelector('.studio-more');
-studio.addEventListener('toggle',()=>{studio.querySelector('summary').setAttribute('aria-label',studio.open?'Collapse studio introduction':'Expand studio introduction');});
 const team=document.querySelector('.team-accordion');
 const people=[...team.querySelectorAll('.team-person')];
 const list=document.createElement('div');list.className='team-name-list';list.setAttribute('aria-label','Choose a team member');
