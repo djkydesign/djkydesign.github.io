@@ -1,6 +1,6 @@
 # SPO+
 
-Website: [djkydesign.github.io](https://djkydesign.github.io/)
+Website: [thespostudio.com](https://thespostudio.com)
 
 ## Current pages
 - `index.html` — keyword landing page
