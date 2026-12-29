@@ -372,7 +372,7 @@ function arrangeFocusedKeywords(candidates, selected) {
 /* Mobile: 25 freely drifting labels, with collision envelopes for the full pulse. */
 const mobileKeywords = window.matchMedia('(max-width: 640px)');
 const MOBILE_KEYWORD_LIMIT = 25;
-let mobileSlots = [], mobileKey = '', mobileNextSwap = 0, mobileLastTime = 0;
+let mobileSlots = [], mobileKey = '', mobileViewportKey = '', mobileNextSwap = 0, mobileLastTime = 0;
 function drawMobileKeywords(now, selected) {
   const rect = canvas.getBoundingClientRect();
   const top = document.querySelector('.site-header').getBoundingClientRect().bottom - rect.top + 18;
@@ -405,6 +405,25 @@ function drawMobileKeywords(now, selected) {
   }
   if(key!==mobileKey){
     mobileKey=key;
+    const viewportKey=[W,H].join(':');
+    if(selected.length && mobileSlots.length && mobileViewportKey===viewportKey){
+      // Keep every surviving word at its visible center when advancing a level.
+      mobileSlots=mobileSlots.filter(slot=>eligible.includes(slot.node));
+      mobileSlots.forEach(slot=>{
+        slot.focusSize=slot.displaySize||slot.size;
+        slot.next=null;slot.nextBox=null;
+      });
+      const pool=eligible.filter(node=>!mobileSlots.some(slot=>slot.node===node));
+      for(const node of pool){
+        if(mobileSlots.length>=MOBILE_KEYWORD_LIMIT)break;
+        for(let retry=0;retry<8;retry++){
+          const box={...measure(node,Math.pow(.9,retry)),x:NaN,y:NaN};
+          if(!place(box,mobileSlots))continue;
+          mobileSlots.push({...box,node,phase:0,born:now,focusSize:box.size,vx:0,vy:0});
+          break;
+        }
+      }
+    }else{
     const previous=mobileSlots.map(s=>s.node);
     const pool=eligible.filter(n=>!selected.includes(n));
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
@@ -418,6 +437,8 @@ function drawMobileKeywords(now, selected) {
       if(placed.length===mobileSlots.length)break;
       if(retry===7)mobileSlots=mobileSlots.filter(slot=>placed.includes(slot));
     }
+    }
+    mobileViewportKey=viewportKey;
     mobileNextSwap=now+2400;
   }
   if(!selected.length && !document.hidden && now>=mobileNextSwap && mobileSlots.length){
@@ -437,7 +458,7 @@ function drawMobileKeywords(now, selected) {
       if(place(slot.nextBox,mobileSlots.filter(s=>s!==slot))){slot.node=slot.next;Object.assign(slot,slot.nextBox);slot.born=now;}
       slot.next=null;slot.nextBox=null;
     }
-    if(!motion||slot.node.selected||slot.node===hoveredNode)return;
+    if(selected.length||!motion||slot.node.selected||slot.node===hoveredNode)return;
     const others=mobileSlots.filter(s=>s!==slot);
     const dx=slot.vx*dt,dy=slot.vy*dt;
     const proposed={...slot,x:slot.x+dx,y:slot.y+dy};
@@ -457,7 +478,8 @@ function drawMobileKeywords(now, selected) {
     let alpha=Math.min(1,(now-slot.born)/250);
     if(slot.next)alpha*=Math.max(0,1-(now-slot.swapAt)/250);
     const pulse=1+(motion?.2*Math.max(0,Math.sin(now/1800+slot.phase)):0);
-    const fs=slot.size*pulse;
+    const fs=selected.length?(slot.focusSize||slot.size):slot.size*pulse;
+    slot.displaySize=fs;
     ctx.font="400 "+fs.toFixed(1)+"px 'DM Sans', sans-serif";
     n._w=ctx.measureText(keywordLabel(n.text)).width;n._h=fs+4;n._mobileSize=fs;
     n.x=slot.x+(n.selected?n._w/2:0);n.y=slot.y;
