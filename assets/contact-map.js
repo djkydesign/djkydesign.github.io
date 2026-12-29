@@ -22,7 +22,6 @@
     y:360-(360/Math.PI)*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))
   });
   const places = [
-    ['Suzhou','China',120.58,31.3,-1,-1],
     ['Shanghai','China',121.47,31.23,1,1],
     ['Philadelphia','USA',-75.1558333,39.9494444,-1,1],
     ['New York','USA',-74.00639,40.71417,1,-1]
