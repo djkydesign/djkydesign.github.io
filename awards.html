@@ -53,7 +53,6 @@ details{padding:14px 0 17px}aside{padding-top:14px}h2:before,.cover{display:none
 article{display:grid;grid-template-columns:44% 52%;gap:4%;align-items:start}
 figure{display:block;position:sticky;top:25px;margin:0}
 figure img{display:block;background:var(--line)}
-#awards-index:is(#awards-index) figcaption{display:flex;justify-content:space-between;margin-top:11px;font-size:13px!important}
 section{grid-template-columns:15% 85%}
 #awards-index:is(#awards-index) details.active summary div, #awards-index:is(#awards-index) details.active summary:after{color:var(--accent)!important}
 }
@@ -62,7 +61,7 @@ section{grid-template-columns:15% 85%}
 <script src="assets/site.js?v=dark-entry-1"></script>
 <a class="skip" href="#main">Skip to awards</a>
 <header class="site-header"><a class="site-brand site-brand-logo" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO."></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html" aria-current="page">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="site-theme" type="button">Daylight ↗</button></div></header>
-<main id="main"><h1 class="awards-title">Awards<span>.</span></h1><article><figure><a target="_blank" rel="noreferrer" aria-label="Open award announcement"><img alt="ASLA — Reimagining Angel’s Knoll: Celebrating the 2026 Emerging Professionals Design Competition Winners" src="assets/awards/1.webp?v=press2"></a><figcaption><span></span><span></span></figcaption></figure><div>
+<main id="main"><h1 class="awards-title">Awards<span>.</span></h1><article><figure><a target="_blank" rel="noreferrer" aria-label="Open award announcement"><img alt="ASLA — Reimagining Angel’s Knoll: Celebrating the 2026 Emerging Professionals Design Competition Winners" src="assets/awards/1.webp?v=press2"></a></figure><div>
 <section><aside><h2>2026</h2></aside><div>
 <details name="award"><summary><small><strong>First Place</strong> &nbsp;—&nbsp; ASLA Emerging Professionals Design Competition</small><div>Folding Angel’s Knoll</div></summary><img alt="ASLA — Reimagining Angel’s Knoll: Celebrating the 2026 Emerging Professionals Design Competition Winners" loading="lazy" src="assets/awards/1.webp?v=press2"><nav><a href="project.html?slug=YG_261002_ASLA_EP_2026" target="_blank" rel="noreferrer">View project</a><a href="https://www.asla.org/news-insights/land/%28clone%29-reimagining-angel-s-knoll-celebrating-the-2026-emerging-professionals-design-competition" target="_blank" rel="noreferrer">Award announcement</a></nav></details>
 <details name="award"><summary><small><strong>Second Place</strong> &nbsp;—&nbsp; ASLA Emerging Professionals Design Competition</small><div>Soil Holds: Matter, Memory, Commons</div></summary><img alt="ASLA — Reimagining Angel’s Knoll: Celebrating the 2026 Emerging Professionals Design Competition Winners" loading="lazy" src="assets/awards/2.webp?v=press2"><nav><a href="project.html?slug=JH_261011_ASLA%20EP%202026" target="_blank" rel="noreferrer">View project</a><a href="https://www.asla.org/news-insights/land/%28clone%29-reimagining-angel-s-knoll-celebrating-the-2026-emerging-professionals-design-competition" target="_blank" rel="noreferrer">Award announcement</a></nav></details>
@@ -99,8 +98,6 @@ function show(d){
    preview.alt=d.querySelector('img').alt;
    preview.src=src;
  }
- fig.querySelector('span').textContent=d.querySelector('summary div').textContent;
- fig.querySelector('span:last-child').textContent=String(rows.indexOf(d)+1).padStart(3,'0')+' / 020';
 }
 show(rows[0]);
 for(const d of rows){
