@@ -246,6 +246,8 @@
   .materiality-stacked .collection-material-and-panorama figure:first-child{width:48.4%;max-width:423.5px;aspect-ratio:2265 / 1920;position:relative;overflow:hidden;}
   .materiality-stacked .collection-material-and-panorama figure:first-child img{position:absolute;top:-30%;left:0;width:100%;height:auto;max-height:none;}
   .materiality-stacked .collection-material-and-panorama figure:last-child{width:100%;}
+  .leaving-traces-page #proj-content :is(.img-wrap,figure){background:#000;}
+  .leaving-traces-page #proj-content img{filter:url(#leaving-traces-matte);}
   .reference-sheet .collection-closing-plan{justify-items:center;margin:24px 0 32px;}
   .reference-sheet.materiality-stacked .collection-closing-plan{margin-top:72px;}
   .collection-closing-plan figure{width:72%;max-width:680px;}
@@ -469,6 +471,17 @@ body[data-page=project] .content .project-end{border-top:0}
 </head>
 <body data-page="project" class="day">
 
+  <!-- Leaving Traces: let black show through dark red margins, preserving the light in the night scenes. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="leaving-traces-matte" color-interpolation-filters="sRGB">
+      <!-- Preserve RGB. Fade only near-black pixels, weighting red less to include the wax studies' #100001 backing. -->
+      <feColorMatrix type="matrix" values="1 0 0 0 0
+                                          0 1 0 0 0
+                                          0 0 1 0 0
+                                          18 90 90 0 -2"/>
+    </filter>
+  </svg>
+
   <header class="site-header"><a class="site-brand site-brand-logo" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO."></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></header>
 
   <div class="project-body">
@@ -546,7 +559,8 @@ const project = {
   meta: [
     { label: "Location", value: escapeProjectText(record.loc || "—") },
     { label: "Project team", value: record.collaborator || "—" },
-    ...(!record.hideAward && (record.awards?.length || (record.award && !["—", "-"].includes(record.award.trim()))) ? [{ label: "Award", value: record.awards?.length ? record.awards.map(a => ({ text: `${a.name}${a.year ? ` ${a.year}` : ""} — ${a.distinction}`, url: a.url })) : record.award || "—" }] : []),
+    ...(!record.hideAward && (record.awards?.length || (record.award && !["—", "-"].includes(record.award.trim())))
+      ? [{ label: "Award", value: record.awards?.length ? record.awards : record.award }] : []),
     { label: "Year",         value: record.year },
     ...(record.instructor ? [{label:"Instructor",value:record.instructor}] : []),
     ...(record.studio ? [{label:"Studio",value:record.studio}] : []),
@@ -579,8 +593,14 @@ function escapeProjectText(value){
   return String(value ?? '').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 }
 
-function renderAwardEntry(value){
-  const entry = value && typeof value === 'object' ? value : { text: value };
+function renderAwardEntry(award){
+  const year = award.year ? " " + award.year : "";
+  const text = award.name + year + " — " + award.distinction;
+  const primary = renderAwardLink({text, url: award.url});
+  return award.additionalLink ? primary + "<br>" + renderAwardLink(award.additionalLink) : primary;
+}
+
+function renderAwardLink(entry){
   const text = escapeProjectText(entry.text);
   if(entry.url){
     try{
@@ -636,6 +656,7 @@ if(b.kind==='natural-exhibition'){
 }
 
 function renderProject(p){
+  if(record.slug==='JH_260927_Leaving Traces') document.body.classList.add('leaving-traces-page');
   if(record.slug==='JH_261011_Stitching Kingston') document.body.classList.add('kingston-page');
   if(record.layoutVariant==='board-sheets') document.body.classList.add('board-sheets-page');
   if(record.slug==='ZZ_261011_Unfold') document.body.classList.add('unfold-page');

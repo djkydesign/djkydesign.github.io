@@ -17,8 +17,12 @@
     {
       "name": "BLT Built Design Awards",
       "year": 2026,
-      "distinction": "Winner, Conceptual Landscape · Country Pick (United States)",
-      "url": "https://bltawards.com/winner/blt/2026/22858/0/"
+      "distinction": "Winner, Conceptual Landscape",
+      "url": "https://bltawards.com/winner/blt/2026/22858/0/",
+      "additionalLink": {
+        "text": "Country Pick (United States)",
+        "url": "https://bltawards.com/country-pick/?comp_year=blt-2026#:~:text=Leaving%20Traces"
+      }
     }
   ],
   "keywords": [
