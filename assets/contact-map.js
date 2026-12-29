@@ -23,8 +23,7 @@
   });
   const places = [
     ['Shanghai','China',121.47,31.23,1,1],
-    ['Philadelphia','USA',-75.1558333,39.9494444,-1,1],
-    ['New York','USA',-74.00639,40.71417,1,-1]
+    ['Philadelphia','USA',-75.1558333,39.9494444,-1,1]
   ].map(([name,country,lon,lat,side,lane]) => {
     const position = project(lon,lat);
     const label = document.createElement('button');
