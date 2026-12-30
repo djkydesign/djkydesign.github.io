@@ -38,7 +38,7 @@ html:root body[data-page=about] #main .team-name-list button:is([aria-expanded=t
   html:root body[data-page=about] #main .team-name-list button:hover,
   .team-name-list button:hover::after { color:var(--accent) }
 }
-.team-profile-panel { border-top:1px solid #777 }
+html:root body[data-page=about] #main .team-name-list button:nth-last-child(-n+2) { border-bottom:1px solid #777 }
 .team-profile-panel .person-content {
   grid-template-columns:32% minmax(0,1fr);
   gap:4vw;
