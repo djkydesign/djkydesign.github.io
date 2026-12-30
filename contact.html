@@ -7,12 +7,9 @@
 <main id="main">
 <section class="contact-intro" aria-labelledby="contact-title"><h1 id="contact-title">Contact us<span>.</span></h1></section>
 <div class="letter-grid">
-<form id="contact-form" aria-label="Contact form" method="post" action="https://formsubmit.co/c73612c224320bb9042c3ef14513c11c">
-<input type="hidden" name="_cc" value="djkydesign@gmail.com">
-<input type="hidden" name="_subject" value="SPO+ website inquiry">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_url" value="https://thespostudio.com/contact.html">
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+<form id="contact-form" aria-label="Contact form" method="post" action="https://submit-form.com/UMiySLjIu">
+<input type="hidden" name="_email.subject" value="SPO+ website inquiry">
+<input type="text" name="_honeypot" tabindex="-1" autocomplete="off" hidden>
 <div class="greeting">Dear <img src="assets/spo-logo.png" alt="SPO+"></div>
 <textarea name="message" placeholder="Write your note here…" aria-label="Your note" maxlength="5000" required></textarea>
 Best,
@@ -47,10 +44,10 @@ Best,
   const fields = ['name', 'email', 'message'].map(name => form.elements.namedItem(name));
 
   const alternate = document.getElementById('alternate');
+  const subject = form.elements.namedItem('_email.subject').value;
   function offerEmail() {
-    const address = form.elements.namedItem('_cc').value;
     const body = fields.map(field => field.value).join('\n\n');
-    alternate.href = 'mailto:' + address + '?subject=SPO%2B%20website%20inquiry&body=' + encodeURIComponent(body);
+    alternate.href = 'mailto:djkydesign@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     alternate.hidden = false;
   }
   form.addEventListener('input', () => {
@@ -61,7 +58,10 @@ Best,
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (send.disabled || !form.reportValidity()) return;
-    const data = new FormData(form);
+    const data = {
+      _email: { subject },
+      _honeypot: form.elements.namedItem('_honeypot').value
+    };
     for (const field of fields) {
       const value = field.value.trim();
       if (!value) {
@@ -69,7 +69,7 @@ Best,
         field.focus();
         return;
       }
-      data.set(field.name, value);
+      data[field.name] = value;
     }
 
     alternate.hidden = true;
@@ -83,18 +83,18 @@ Best,
     }, 10000);
     const timer = setTimeout(() => controller.abort(), 165000);
     try {
-      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const response = await fetch(form.action, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
         signal: controller.signal
       });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success) || /activate|confirm your email/i.test(result.message || '')) {
+      if (!response.ok) {
         offerEmail();
         note.textContent = 'Your message could not be sent. Please try again later.';
         return;
       }
+      await response.json();
       form.reset();
       form.dispatchEvent(new Event('sent'));
       note.textContent = 'Thank you. Your note has been submitted.';
