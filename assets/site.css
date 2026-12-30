@@ -118,3 +118,27 @@ html.day .site-brand-logo .studio-logo {
   :root:has(.site-brand-logo) { --nav-h: 103px; }
   .site-header:has(.site-brand-logo) { min-height: var(--nav-h); }
 }
+
+/* Daylight palette shared with Awards */
+html:root.day {
+  --accent:#51750f;
+  --divider:color-mix(in srgb,var(--ink) 58%,transparent);
+}
+html:root.day .home-cursor {
+  background:var(--accent);
+  box-shadow:0 0 4px #51750f66,0 0 10px #51750f33;
+}
+html.day ::selection { background:var(--accent)!important; color:var(--bg)!important }
+html.day #main .letter-grid :is(.end,#date),
+html.day body[data-page=about] #main .team-name-list button:nth-child(n+3) {
+  border-color:var(--divider);
+}
+html.day .studio-map > g { stroke:var(--accent); fill:var(--bg) }
+html.day .studio-map #city-pin circle:last-child { fill:var(--accent) }
+html.day body[data-page=projects] .globe-wrap .marker .core {
+  background:var(--accent); border-color:var(--bg); box-shadow:0 0 6px #51750f66;
+}
+html.day body[data-page=projects] .globe-wrap .marker .ring {
+  border-color:var(--accent); box-shadow:none;
+}
+html.day body[data-page=projects] .card.is-selected .card-frame:hover::after { color:var(--bg) }
