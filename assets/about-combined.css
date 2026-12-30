@@ -30,7 +30,7 @@ html:root body[data-page=about] #main .team-name-list button {
   color:var(--ink);
   cursor:pointer;
 }
-.team-name-list button::after { content:'↗'; color:var(--muted); font-size:.78em }
+.team-name-list button::after { content:'+'; color:var(--muted); font-size:.94em; line-height:1 }
 html:root body[data-page=about] #main .team-name-list button:is([aria-expanded=true],:focus-visible),
 .team-name-list button:is([aria-expanded=true],:focus-visible)::after { color:var(--accent) }
 @media(hover:hover) {
