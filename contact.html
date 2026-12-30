@@ -7,7 +7,8 @@
 <main id="main">
 <section class="contact-intro" aria-labelledby="contact-title"><h1 id="contact-title">Contact us<span>.</span></h1></section>
 <div class="letter-grid">
-<form id="contact-form" aria-label="Contact form" method="post" action="https://formsubmit.co/djkydesign@gmail.com">
+<form id="contact-form" aria-label="Contact form" method="post" action="https://formsubmit.co/c73612c224320bb9042c3ef14513c11c">
+<input type="hidden" name="_cc" value="djkydesign@gmail.com">
 <input type="hidden" name="_subject" value="SPO+ website inquiry">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_url" value="https://thespostudio.com/contact.html">
@@ -47,7 +48,7 @@ Best,
 
   const alternate = document.getElementById('alternate');
   function offerEmail() {
-    const address = form.action.split('/').pop();
+    const address = form.elements.namedItem('_cc').value;
     const body = fields.map(field => field.value).join('\n\n');
     alternate.href = 'mailto:' + address + '?subject=SPO%2B%20website%20inquiry&body=' + encodeURIComponent(body);
     alternate.hidden = false;
