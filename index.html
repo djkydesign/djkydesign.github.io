@@ -745,7 +745,6 @@ function draw(now = performance.now()) {
     const popMul = n._popScale || 1;
     const fs = n.selected ? 18 : (isHover ? n.size*1.2 : n.size * Math.min(popMul,1.2));
     ctx.font = '400 ' + fs.toFixed(1) + "px 'DM Sans', sans-serif";
-    const photosVisible = photoLayer.classList.contains('visible');
     let col;
     if (n.selected) {
       col = textColorSel;
@@ -763,7 +762,6 @@ function draw(now = performance.now()) {
     ctx.textAlign = n.selected ? 'right' : 'center';
     ctx.textBaseline = 'middle';
     const displayText = keywordLabel(n.text);
-    if (photosVisible && !selectedReps.length) ctx.fillStyle = isNight ? '#fff' : '#202522';
     ctx.globalAlpha = n._fade;
     ctx.fillText(displayText, n.x, n.y);
     ctx.globalAlpha = 1;
