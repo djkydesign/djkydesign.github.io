@@ -4,7 +4,36 @@ const $=x=>root.querySelector(x),zones=['Asia/Shanghai','America/New_York'],citi
 function format(d,i){return [d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:zones[i]}),d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:zones[i]})]}
 function clock(){let now=new Date();root.querySelectorAll('time').forEach((e,i)=>{let [t,d]=format(now,i);e.textContent=t;e.nextElementSibling.textContent=d})}
 clock();setInterval(clock,10000)
-const input=$('#date'),note=$('textarea')
+const picker=$('#date'),note=$('textarea')
+const [year,month,day,time]=picker.children
+const pad=n=>String(n).padStart(2,'0')
+function resetPicker(){
+  const now=new Date()
+  year.replaceChildren()
+  for(let i=0;i<=10;i++) year.add(new Option(now.getFullYear()+i))
+  month.replaceChildren(new Option('Month',''))
+  for(let i=1;i<=12;i++) month.add(new Option(new Date(2000,i-1,1).toLocaleString('en-US',{month:'short'}),pad(i)))
+  day.replaceChildren(new Option('Day',''))
+  day.disabled=true
+  time.value=''
+  update()
+}
+function refreshDays(){
+  const saved=day.value
+  day.replaceChildren(new Option('Day',''))
+  day.disabled=!month.value
+  if(month.value){
+    const count=new Date(+year.value,+month.value,0).getDate()
+    for(let i=1;i<=count;i++) day.add(new Option(pad(i)))
+    if(+saved<=count) day.value=saved
+  }
+  update()
+}
+year.onchange=month.onchange=refreshDays
+day.onchange=time.oninput=update
+function selected(){
+  return day.value && time.value ? year.value+'-'+month.value+'-'+day.value+'T'+time.value : ''
+}
 function meeting(d){
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
   return ['Could we meet at the following time?', ...[zone,...zones].map((timeZone,i)=>{
@@ -16,17 +45,16 @@ function meeting(d){
 }
 function local(d){return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
 function update(){
-if(!input.value){$("#add").hidden=true;$("output").textContent="";return false}$("#add").hidden=false
-let d=new Date(input.value),valid=d>Date.now()&&local(d)===input.value
+if(!selected()){$("#add").hidden=true;$("output").textContent="";return false}$("#add").hidden=false
+let d=new Date(selected()),valid=d>Date.now()&&local(d)===selected()
 $('#add').disabled=!valid
 $('output').textContent=valid?'':'Choose a valid future time in your local time zone.'
 return valid
 }
-$("details").ontoggle=()=>{input.min=local(new Date());update()}
-input.oninput=update
+resetPicker()
 let previous=''
 $('#add').onclick=()=>{if($(".send").disabled||!update())return
-let s=meeting(new Date(input.value))
+let s=meeting(new Date(selected()))
 let next=previous&&note.value.includes(previous)?note.value.replace(previous,s):[note.value,s].filter(Boolean).join('\n\n')
 if(next.length>note.maxLength){$('output').textContent='Please shorten your note before adding a time.';return}
 note.value=next;
@@ -34,7 +62,7 @@ previous=s;$('#add').textContent='Update time in my note';$('details').open=fals
 
 $('form').addEventListener('sent',()=>{
   previous=''
-  input.value=''
+  resetPicker()
   $('details').open=false
   $('#add').textContent='Add to my note'
   update()
