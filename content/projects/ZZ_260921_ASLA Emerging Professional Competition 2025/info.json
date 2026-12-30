@@ -13,13 +13,18 @@
   },
   "year": 2025,
   "type": "Landscape competition proposal",
-  "competition": "ASLA Emerging Professional Competition 2025",
   "collaborators": [
     "Jiewen Hu",
     "Zicheng (Kai) Zhao",
     "Kwan Yu (Lilian) Chung"
   ],
-  "awards": [],
+  "awards": [
+    {
+      "name": "ASLA Emerging Professionals Design Competition",
+      "year": 2025,
+      "distinction": "First Place"
+    }
+  ],
   "keywords": [
     "liminality",
     "memory",

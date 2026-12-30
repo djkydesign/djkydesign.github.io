@@ -382,6 +382,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     'JH_260927_From Ruins to Roots', // IFLA GLA Gold and National ASLA Honor
     'JH_261011_Stitching Kingston', // National ASLA Honor
     'YG_261002_ASLA_EP_2026', // ASLA Emerging Professionals, first
+    'ZZ_260921_ASLA Emerging Professional Competition 2025', // ASLA Emerging Professionals 2025, first
     'JH_261011_ASLA EP 2026', // ASLA Emerging Professionals, second
     'YG_261002_WLA Wildfire 2025', // WLA Award of Excellence
     'YG_261002_Berlin_2026', // Karl Foerster Commendation
@@ -395,9 +396,9 @@ html.day body[data-page=projects] #universe-background{display:none}
   ];
   function galleryRank(p){
     const position = featured.indexOf(p.slug);
-    if(position !== -1) return position;
-    // Keep other recognized projects ahead of the rest, in their original order.
-    return p.awards.length ? featured.length : featured.length + 1;
+    if(position === 0) return 0; // The opening project stays pinned.
+    if(!p.awards.length) return featured.length + 1;
+    return position > 0 ? position : featured.length;
   }
 
   function hasCoordinates(p){
