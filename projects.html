@@ -376,18 +376,42 @@ html.day body[data-page=projects] #universe-background{display:none}
 <script>
 (async function(){
 
-  var projects = [];
+  // Editorial order for this carousel only, independent of project and award years.
+  const featured = [
+    'JH_261206_To Whoever Comes next', // For Whoever Comes Next stays first
+    'JH_260927_From Ruins to Roots', // IFLA GLA Gold and National ASLA Honor
+    'JH_261011_Stitching Kingston', // National ASLA Honor
+    'YG_261002_ASLA_EP_2026', // ASLA Emerging Professionals, first
+    'JH_261011_ASLA EP 2026', // ASLA Emerging Professionals, second
+    'YG_261002_WLA Wildfire 2025', // WLA Award of Excellence
+    'YG_261002_Berlin_2026', // Karl Foerster Commendation
+    'YG_261009_LAPlus_2023', // LA+ EXOTIQUE, second
+    'ZZ_261005_Garden of Anthropogenic Wonders', // LA+ EXOTIQUE, third
+    'ZZ_261003_Design the World You Want International Competition', // WLA Design the World You Want, winner
+    'ZZ_261011_Rewilding - Co-Create With Birds', // PA-DE ASLA Honor
+    'ZZ_261005_Root City', // LA+ Interruption, honorable mention
+    'JH_260927_Leaving Traces', // BLT Conceptual Landscape, winner
+    'DW_260928_Water Afterlife', // MUSE, New York and London silver awards
+  ];
+  function galleryRank(p){
+    const position = featured.indexOf(p.slug);
+    if(position !== -1) return position;
+    // Keep other recognized projects ahead of the rest, in their original order.
+    return p.awards.length ? featured.length : featured.length + 1;
+  }
 
   function hasCoordinates(p){
     return p && Number.isFinite(p.lon) && Number.isFinite(p.lat) && Math.abs(p.lon)<=180 && Math.abs(p.lat)<=90;
   }
-  projects.unshift(...(await window.loadStudioProjects()).map(p=>{
+  const records = await window.loadStudioProjects();
+  records.sort((a,b) => galleryRank(a) - galleryRank(b));
+  const projects = records.map(p=>{
     var coordinates=Array.isArray(p.coords)?p.coords:[];
     var position={lon:coordinates[0],lat:coordinates[1]};
     if(!hasCoordinates(position)) position={lon:null,lat:null};
     // A site marker names the site on the globe and its region beside the GPS readout.
     return {name:p.shortTitle,city:p.city,mapLabel:p.mapSite||p.city,country:p.country,loc:p.mapSite ? p.city : p.loc,type:p.type,...position,seed:p.slug,img:p.img,heroPreviews:p.heroPreviews,heroWidth:p.heroWidth,heroHeight:p.heroHeight,slug:p.slug};
-  }));
+  });
   function cameraPosition(index){
     if(hasCoordinates(projects[index])) return projects[index];
     // Borrow only a camera view; projects without coordinates get no map marker.
