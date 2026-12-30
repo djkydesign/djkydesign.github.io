@@ -45,3 +45,10 @@ output:empty { display:none }
 #add { margin-top:12px }
 #date select, #date input[type=time] { flex:auto; width:auto; min-height:44px; margin:0; background:transparent; color:inherit; border:none; padding:0; font:inherit; letter-spacing:inherit }
 #date option { background:var(--bg); color:var(--ink) }
+.studio-map {
+  display:block;
+  width:100%;
+  margin-bottom:1.8vw;
+  mask-image:linear-gradient(transparent,#000 23%,#000 80%,transparent);
+}
+.row time { font-size:clamp(40px,4.8vw,88px) }
