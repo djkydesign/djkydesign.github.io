@@ -9,15 +9,14 @@ main#main { max-width:2400px; margin:auto; padding:clamp(48px,6vw,140px) 6vw 100
 .row, summary { display:flex; align-items:center; justify-content:space-between; gap:10px }
 #main .letter-grid { font-weight:400; letter-spacing:-.025em; line-height:1.25 }
 html:root body[data-page] #main .letter-grid :is(form,input,textarea,button,summary,.row>div) { font-size:clamp(17px,1.55vw,30px)!important }
-html:root body[data-page] #main .letter-grid .greeting,
-html:root body[data-page] #main .letter-grid .greeting span { font-size:clamp(28px,3vw,64px)!important; letter-spacing:-.045em }
+html:root body[data-page] #main .letter-grid .greeting { font-size:clamp(28px,3vw,64px)!important; letter-spacing:-.045em }
 .letter-grid :is(button,input,textarea) { font:inherit; letter-spacing:inherit; color:inherit; border:0; background:none; padding:0 }
 .letter-grid :is(input:not([hidden]),textarea) { display:block; width:100%; min-width:0; caret-color:var(--accent); border-radius:0; outline-offset:3px }
 .letter-grid input { margin-top:6px }
 .letter-grid textarea { margin:1em 0; line-height:1.7; height:5.1em; resize:vertical; background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),var(--line) calc(1.7em - 1px) 1.7em) }
-.letter-grid ::placeholder, .letter-grid :is(small,label,p) { color:var(--muted); opacity:1; letter-spacing:0 }
+.letter-grid ::placeholder, .letter-grid :is(small,p) { color:var(--muted); opacity:1; letter-spacing:0 }
 .letter-grid :is(button,summary) { cursor:pointer; min-height:44px }
-.letter-grid :is(button:hover,summary:hover,summary:after,span:not(label span),#add,#alternate) { color:var(--accent) }
+.letter-grid :is(button:hover,summary:hover,summary:after,#add,#alternate) { color:var(--accent) }
 .end,details { border-top:1px solid #666; margin-top:clamp(24px,2.7vw,58px) }
 .end { padding-top:10px }
 .send { white-space:nowrap }
@@ -39,3 +38,7 @@ output { display:block; white-space:pre-line; line-height:1.6; margin:14px 0 }
   html:root body[data-page=contact] .site-header .site-links { gap:7px!important }
   html:root body[data-page=contact] .site-header .site-links a:not(#site-theme):not(#main) { font-size:13px!important }
 }
+.greeting img { width:auto; height:.92em; vertical-align:-.1em; filter:grayscale(1) contrast(1.4) }
+html.day .greeting img { filter:grayscale(1) contrast(1.4) invert(1); mix-blend-mode:multiply }
+output:empty { display:none }
+#add { margin-top:12px }
