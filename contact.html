@@ -1,33 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact — SPO+</title><meta name="description" content="Project inquiries, research, and collaborations with SPO+ in Philadelphia, USA, and Shanghai, China.">
-<link rel="stylesheet" href="assets/site.css?v=dm-local-1"><link rel="stylesheet" href="assets/contact.css?v=20261229-form"><link rel="stylesheet" href="assets/home-cursor.css?v=shared-point-1"><link rel="icon" type="image/png" href="assets/spo-logo.png?v=1"></head>
+<link rel="stylesheet" href="assets/site.css?v=dm-local-1"><link rel="stylesheet" href="assets/contact.css?v=letter-1"><link rel="stylesheet" href="assets/home-cursor.css?v=shared-point-1"><link rel="icon" type="image/png" href="assets/spo-logo.png?v=1"></head>
 <body data-page="contact">
 <script src="assets/site.js?v=dark-entry-1"></script><a class="skip" href="#main">Skip to contact details</a><header class="site-header"><a class="site-brand site-brand-logo" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO."></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="site-theme" type="button">Daylight ↗</button></div></header>
 <main id="main">
 <section class="contact-intro" aria-labelledby="contact-title"><h1 id="contact-title">Contact us<span>.</span></h1></section>
-<section class="contact-details" aria-label="Contact details"><div class="contact-column">
+<div class="letter-grid">
 <form id="contact-form" aria-label="Contact form" method="post" action="https://formsubmit.co/djkydesign@gmail.com">
 <input type="hidden" name="_subject" value="SPO+ website inquiry">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_url" value="https://thespostudio.com/contact.html">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-<div class="name-fields"><label>First name <span>(required)</span><input name="firstName" maxlength="100" autocomplete="given-name" required></label><label>Last name <span>(required)</span><input name="lastName" maxlength="100" autocomplete="family-name" required></label></div>
-<label>Email <span>(required)</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label>
-<label>Message <span>(required)</span><textarea name="message" rows="4" maxlength="5000" required></textarea></label>
-<button class="send" type="submit" aria-describedby="form-note">Send <svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 16 16" fill="none" style="display:inline-block;vertical-align:-1px;margin-left:4px"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-<p id="form-note" role="status" aria-live="polite"></p>
-</form></div><div class="contact-map-column"><div class="contact-map" role="region" aria-label="Team locations: Philadelphia and Shanghai">
-<div class="contact-map-viewport" tabindex="0" aria-label="Map. Use arrow keys to move, plus or minus to zoom, and zero to reset.">
-<svg class="contact-map-drawing" viewBox="0 0 540 540" aria-hidden="true">
-<defs><pattern id="contact-map-grid" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" class="contact-map-grid-dot"/></pattern><pattern id="contact-map-land-dots" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".68" class="contact-map-land-dot" opacity=".85"/></pattern></defs>
-<rect width="100%" height="100%" fill="url(#contact-map-grid)"/>
-<g class="contact-map-land"><use class="contact-map-land-base" href="assets/contact-map.svg?v=world-1#world-land"/><use href="assets/contact-map.svg?v=world-1#world-land" fill="url(#contact-map-land-dots)"/></g>
-<g class="contact-map-pins"/></svg>
-<div class="contact-map-labels"></div>
+<div class="greeting">Dear SPO<span>+</span>,</div>
+<textarea name="message" placeholder="Write your note here…" aria-label="Your note" maxlength="5000" required></textarea>
+Best,
+<input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="200" required>
+<input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" maxlength="254" required>
+<div class="row end">
+<p id="form-note" role="status"></p>
+<button class="send" type="submit">Send <span aria-hidden="true">↗</span></button>
 </div>
+<a id="alternate" hidden>Open your email app ↗</a>
+</form>
+<div><div class="row"><div>Shanghai<time></time><small></small></div><div>Philadelphia<time></time><small></small></div></div>
+<details><summary>Suggest a meeting time</summary><label>Choose a time in <span></span><input id="date" type="datetime-local"></label><output aria-live="polite"></output><button id="add">Add to my note <em>↗</em></button></details></div>
 </div>
-<section class="contact-locations" aria-labelledby="location-title"><h2 id="location-title">Location</h2><p>Philadelphia, USA<br>Shanghai, China</p></section></div></section>
 </main>
 <footer class="editorial-footer"><span>© 2026 SPO+</span></footer>
 <script>
@@ -36,9 +34,17 @@
   if (!form) return;
   const send = form.querySelector('.send');
   const note = document.getElementById('form-note');
-  const fields = ['firstName', 'lastName', 'email', 'message'].map(name => form.elements.namedItem(name));
+  const fields = ['name', 'email', 'message'].map(name => form.elements.namedItem(name));
 
+  const alternate = document.getElementById('alternate');
+  function offerEmail() {
+    const address = form.action.split('/').pop();
+    const body = fields.map(field => field.value).join('\n\n');
+    alternate.href = 'mailto:' + address + '?subject=SPO%2B%20website%20inquiry&body=' + encodeURIComponent(body);
+    alternate.hidden = false;
+  }
   form.addEventListener('input', () => {
+    alternate.hidden = true;
     if (!send.disabled) note.textContent = '';
   });
 
@@ -56,6 +62,7 @@
       data.set(field.name, value);
     }
 
+    alternate.hidden = true;
     send.disabled = true;
     form.setAttribute('aria-busy', 'true');
     fields.forEach(field => { field.readOnly = true; });
@@ -74,12 +81,15 @@
       });
       const result = await response.json();
       if (!response.ok || ![true, 'true'].includes(result.success) || /activate|confirm your email/i.test(result.message || '')) {
+        offerEmail();
         note.textContent = 'Your message could not be sent. Please try again later.';
         return;
       }
       form.reset();
-      note.textContent = 'Thank you. Your message has been sent.';
+      form.dispatchEvent(new Event('sent'));
+      note.textContent = 'Thank you. Your note has been submitted.';
     } catch {
+      offerEmail();
       note.textContent = 'We couldn’t confirm delivery. Your message is still here. Please wait before trying again.';
     } finally {
       clearTimeout(reminder);
@@ -91,4 +101,4 @@
   });
 })();
 </script>
-<script src="assets/contact-map.js?v=20261229-phl-shanghai"></script><script src="assets/home-cursor.js?v=shared-point-1"></script></body></html>
+<script src="assets/contact-time.js?v=1"></script><script src="assets/home-cursor.js?v=shared-point-1"></script></body></html>
