@@ -2,8 +2,21 @@
 const root=document.getElementById('main')
 const $=x=>root.querySelector(x),zones=['Asia/Shanghai','America/New_York'],cities=['Shanghai','Philadelphia']
 function format(d,i){return [d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:zones[i]}),d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:zones[i]})]}
-function clock(){let now=new Date();root.querySelectorAll('time').forEach((e,i)=>{let [t,d]=format(now,i);e.textContent=t;e.nextElementSibling.textContent=d})}
-clock();setInterval(clock,10000)
+function clock(){
+  const now=new Date()
+  root.querySelectorAll('time').forEach((e,i)=>{
+    const [t,d]=format(now,i)
+    e.dateTime=now.toISOString()
+    e.textContent=t
+    e.nextElementSibling.textContent=d
+  })
+  clearTimeout(clockTimer)
+  clockTimer=setTimeout(clock,60000-Date.now()%60000)
+}
+let clockTimer
+clock()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock()})
+window.addEventListener('pageshow',clock)
 const picker=$('#date'),note=$('textarea')
 const [year,month,day,time]=picker.children
 const pad=n=>String(n).padStart(2,'0')
@@ -39,7 +52,7 @@ function meeting(d){
   return ['Could we meet at the following time?', ...[zone,...zones].map((timeZone,i)=>{
     const label=i?cities[i-1]:'My time ('+zone+')'
     const date=d.toLocaleDateString('en-US',{timeZone,year:'numeric',month:'short',day:'numeric'})
-    const time=d.toLocaleTimeString('en-GB',{timeZone,hour:'2-digit',minute:'2-digit'})
+    const time=d.toLocaleTimeString('en-GB',{timeZone,hour:'2-digit',minute:'2-digit',timeZoneName:'shortOffset'})
     return label+' · '+date+' '+time
   })].join('\n')
 }
@@ -53,6 +66,12 @@ return valid
 }
 resetPicker()
 let previous=''
+note.addEventListener('input',()=>{
+  if(previous && !note.value.includes(previous)){
+    previous=''
+    $('#add').textContent='Add to my note'
+  }
+})
 $('#add').onclick=()=>{if($(".send").disabled||!update())return
 let s=meeting(new Date(selected()))
 let next=previous&&note.value.includes(previous)?note.value.replace(previous,s):[note.value,s].filter(Boolean).join('\n\n')

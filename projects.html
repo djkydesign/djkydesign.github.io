@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPO+ — Projects</title>
+<title>Projects — SPO+</title><meta name="description" content="Explore landscape architecture, architecture and urban design projects by SPO+ on an interactive globe.">
 
 
 <style>
@@ -19,14 +19,14 @@
     --land-bright:rgba(238,236,229,0.85);
     --ocean-dot:rgba(238,236,229,0.16);
     --grid-dot:rgba(238,236,229,0.26);
-    --mono:'JetBrains Mono', monospace;
+    --mono:'DM Sans', sans-serif;
   }
   *{box-sizing:border-box;}
   html,body{
     margin:0; padding:0; height:100%;
     background:var(--bg);
     color:var(--ink);
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'DM Sans', sans-serif;
     overflow:hidden;
   }
   body{ display:flex; flex-direction:column; height:100vh; position:relative; }
@@ -262,22 +262,17 @@
   .card-name { font-size:13px; }
   .card-type { font-size:11px; }
 
-  /* Glowing point cursor with a centered click hotspot. */
-  @media (hover:hover) and (pointer:fine) {
-    html, body, body * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22glow%22%3E%3Cstop%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215%22%20fill%3D%22url%28%23glow%29%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E") 16 16, auto !important; }
-  }
-
 #appearanceToggle{border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:11px var(--mono);padding:9px 12px;white-space:nowrap}#appearanceToggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 html.day{--bg:#fff;--ink:#202522;--ink-dim:#59625c;--ink-faint:#69716c;--line:rgba(20,30,25,.18);--land-dim:rgba(20,30,25,.5);--land-bright:rgba(20,30,25,.85);--ocean-dot:rgba(20,30,25,.16);--grid-dot:rgba(20,30,25,.26);color-scheme:light}
 html:not(.day){color-scheme:dark}
 .day .globe-wrap{background:#fff}.day #earthCanvas{filter:invert(1)}
-html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4px 10px;background:transparent;box-shadow:none}
+html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:0 10px;background:transparent;box-shadow:none}
 .day .ring-outer{border-color:#20252220}.day .crosshair-v,.day .crosshair-h{background:#20252212}
 .day .tick-right{background:repeating-linear-gradient(to bottom,#20252260 0 1px,transparent 1px 11px)}.day .tick-bottom{background:repeating-linear-gradient(to right,#20252250 0 1px,transparent 1px 15px)}
 .day .card.is-selected .card-name{color:var(--ink)}.day .card.is-selected .card-frame{box-shadow:0 0 0 2px var(--accent),0 16px 45px #0002}.day .card:focus-visible{outline-color:var(--ink)}
 .day .hud-location{text-shadow:none}.day .location-label,.day .location-gps{color:var(--ink-dim)}
 .day .globe-wrap .marker .core,.day .globe-wrap .marker.active .core{background:#202522;border-color:#fff;box-shadow:0 0 0 1px #20252280}.day .globe-wrap .marker .ring{border-color:#202522;box-shadow:none}.day .marker-label{background:#fffffff0;color:#202522;border-color:#20252235}
-@media(hover:hover) and (pointer:fine){html.day,html.day body,html.day body *{cursor:auto!important}html.day button,html.day a,html.day .card{cursor:pointer!important}}
+
 @media(max-width:640px){header{padding:20px 18px}.brand{font-size:11px}.nav-icons{gap:10px}#appearanceToggle{font-size:10px;padding:8px}.nav-icons>svg{display:none}}
 /* Only project dots intercept input; the existing carousel gestures remain unchanged. */
 .globe-stage{z-index:16}
@@ -296,7 +291,7 @@ html.day .caption .name{width:fit-content;max-width:100%;margin:0 auto;padding:4
 /* Preserve the full four-panel artwork in the carousel. */
 .card[data-project="JH_261011_Back to Roots"] .card-frame img{object-fit:contain;object-position:50% 62%;background:#000}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=dm-local-1"><style>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/DMSans.woff2" crossorigin><link rel="stylesheet" href="assets/site.css?v=a403e552e6"><style>
 /* Keep project locations visible against the globe in both themes. */
 html .globe-wrap .marker .core{background:#c0ed65;border-color:#17220b;box-shadow:0 0 0 1px #c0ed6599,0 0 8px #c0ed6570;}
 html .globe-wrap .marker.active .core{background:#c0ed65;box-shadow:0 0 0 2px #c0ed6570,0 0 16px #c0ed65;}
@@ -324,23 +319,51 @@ html.day .globe-wrap .marker.active .ring{border-color:#355508;box-shadow:0 0 0 
 </style><style>
 body[data-page=projects] #universe-background{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
 html.day body[data-page=projects] #universe-background{display:none}
+.load-error{position:fixed;inset:45% 0 auto;text-align:center;z-index:30}
+.load-error a{color:var(--accent)}
+/* The cropped hemisphere, cover orbit and caption share the same visible viewport. */
+:root{--viewport:100vh;--globe-size:min(1000px,102vw,max(260px,calc((var(--viewport) - 320px)/.42)))}
+@supports(height:100dvh){:root{--viewport:100dvh}}
+body,.stage{height:var(--viewport)}
+.caption{top:calc(var(--viewport) - var(--globe-size)*.42 - 54px);padding:0 20px}
+.card{width:clamp(110px,min(14vw,calc((var(--viewport) - var(--globe-size)*.42 - 260px)/1.25)),176px)}
+.marker-label{max-width:calc(var(--globe-size)*.32);white-space:normal;width:max-content;overflow-wrap:anywhere}
+.caption .name{text-wrap:balance;text-shadow:0 0 3px var(--bg),0 0 8px var(--bg)}
+@media(max-width:680px),(max-height:610px){
+  html:root body[data-page=projects]:is(body,#main-type-system) .marker-label{
+    left:50%;top:28px;transform:translateX(-50%);max-width:calc(var(--globe-size)*.86);padding:1px 4px;
+  }
+}
+@media(max-width:640px){
+  .caption{padding:0;top:calc(var(--viewport) - var(--globe-size)*.42 - 22px)}
+}
+@media(max-height:540px){
+  :root{--globe-size:min(102vw,72vh,calc(var(--viewport)*.72))}
+  .card{width:clamp(60px,calc((var(--viewport) - var(--globe-size)*.42 - 152px)/1.25),104px)}
+  .caption{padding:0;top:calc(var(--viewport) - var(--globe-size)*.42 - 30px);width:min(54vw,260px)}
+  html:root body[data-page=projects]:is(body,#main-type-system) .caption .name{font-size:17px!important}
+  #hudLocation{top:auto;bottom:10px;left:15px;max-width:calc((100vw - var(--globe-size))/2 - 16px)}
+  html:root body[data-page=projects] #hudLocation > :is(.location-name,.location-gps){font-size:12px!important}
+}
+@media(max-height:540px) and (max-width:640px){.eyebrow-row{top:88px;padding:0 14px}}
+
 </style>
 <link rel="icon" type="image/png" href="assets/spo-logo.png?v=1"></head>
 <body data-page="projects">
-<script src="assets/site.js?v=dark-entry-1"></script>
+<script src="assets/site.js?v=4dee0ed198"></script>
 
-<header class="site-header"><a class="site-brand site-brand-logo" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO."></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="site-theme" type="button">Daylight ↗</button></div></header>
+<header class="site-header"><a class="site-brand site-brand-logo" aria-label="SPO+ home" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO+"></a><div class="site-links" role="navigation" aria-label="Main"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="site-theme" type="button">Daylight ↗</button></div></header>
 
 <section class="gallery-section">
   <div class="eyebrow-row">
     <span aria-hidden="true"></span>
-    <span class="count" id="count">01 / 08</span>
+    <span class="count" id="count"></span>
   </div>
   <div class="stage">
-    <div class="track" id="track" tabindex="0" aria-label="Project gallery, scroll to browse"></div>
+    <div class="track" id="track" role="group" aria-label="Project gallery. Swipe, scroll or use the left and right arrow keys to browse. Select the center project to open it."></div>
   </div>
   <div class="caption">
-    <p class="name" id="capName">—</p>
+    <p class="name" id="capName" aria-live="polite">—</p>
     <p class="loc"><span class="dot"></span><span id="capLoc">—</span></p>
   </div>
 </section>
@@ -372,7 +395,7 @@ html.day body[data-page=projects] #universe-background{display:none}
 
 
 
-<script src="assets/project-content.js?v=map-label-1"></script>
+<script src="assets/project-content.js?v=737508e240"></script>
 <script>
 (async function(){
 
@@ -404,7 +427,12 @@ html.day body[data-page=projects] #universe-background{display:none}
   function hasCoordinates(p){
     return p && Number.isFinite(p.lon) && Number.isFinite(p.lat) && Math.abs(p.lon)<=180 && Math.abs(p.lat)<=90;
   }
-  const records = await window.loadStudioProjects();
+  const records = await window.loadStudioProjects?.().catch(() => []) || [];
+  if (!records.length) {
+    document.querySelector('.gallery-section').innerHTML='<div class="load-error">Projects unavailable. <a href="projects.html">Try again</a></div>';
+    document.querySelector('.globe-stage').hidden=true;
+    return;
+  }
   records.sort((a,b) => galleryRank(a) - galleryRank(b));
   const projects = records.map(p=>{
     var coordinates=Array.isArray(p.coords)?p.coords:[];
@@ -440,53 +468,60 @@ html.day body[data-page=projects] #universe-background{display:none}
     card.className = 'card';
     card.dataset.project = p.slug;
     card.type = 'button';
-    card.setAttribute('aria-label', p.name + ', ' + p.mapLabel);
-    var img = p.img;
-    card.innerHTML =
-      '<p class="card-type">'+p.type+'</p>' +
-      '<span class="card-frame"><img src="'+img+'" alt="'+p.name+'" loading="lazy"></span>';
-    var cover=card.querySelector('img');
+    card.setAttribute('aria-label', p.name + (p.mapLabel!=='-' ? ', ' + p.mapLabel : ''));
+    card.tabIndex=i===0?0:-1;
+    card.setAttribute('aria-pressed',String(i===0));
+    const frame = document.createElement('span');
+    frame.className='card-frame';
+    const cover = new Image();
+    cover.alt=p.name;
+    frame.append(cover);
+    card.append(frame);
+    cover.loading=i===0?'eager':'lazy';
+    if (i===0) cover.fetchPriority='high';
     cover.decoding='async';
     if(p.heroPreviews.length){
       // Account for object-fit: cover on the existing 4:5 card frame.
       cover.sizes=Math.ceil(Math.max(200,250*p.heroWidth/p.heroHeight))+'px';
       cover.srcset=p.heroPreviews.map(function(v){return v.src+' '+v.width+'w';}).join(', ');
     }
+    cover.onerror=()=>{ if(cover.srcset) cover.removeAttribute('srcset'); };
+    cover.src=p.img;
     card.addEventListener('click', function(e){
       var keyboardActivation=e.detail===0;
       if(!keyboardActivation && didDrag) return;
-      if(centeredProjectIndex()===i && (keyboardActivation || pointerCenteredIndex===i)){
+      if((keyboardActivation && i===Math.round(targetScroll/STEP)) || (centeredProjectIndex()===i && pointerCenteredIndex===i)){
         location.href='project.html?slug='+encodeURIComponent(p.slug);
         return;
       }
       finishEntrance();clearTimeout(snapTimer);
-      targetScroll=i*STEP;
+      targetScroll=i*STEP; animate();
     });
     track.appendChild(card);
   });
 
-  var padLeft = 0;
+  var stageHeight, stageWidth;
   function layoutPadding(){
     var oldStep = STEP;
+    stageWidth=track.clientWidth; stageHeight=track.clientHeight;
     CARD_W = parseFloat(getComputedStyle(track.firstElementChild).width);
-    GAP = CARD_W<180 ? 36 : 60; STEP = CARD_W + GAP;
+    GAP = stageHeight<=540 ? 58 : CARD_W<180 ? 36 : 60; STEP = CARD_W + GAP;
     currentScroll = (currentScroll || 0) / oldStep * STEP; targetScroll = (targetScroll || 0) / oldStep * STEP;
     maxScroll = (projects.length-1)*STEP;
-    padLeft = Math.max(0, (track.clientWidth - CARD_W) / 2);
-    track.style.paddingLeft = padLeft + 'px';
-    track.style.paddingRight = padLeft + 'px';
   }
 
   // Satellite surface from three.js examples (earth_atmos_2048.jpg).
   // The texture is embedded so the Earth needs no network connection.
   var canvas = document.getElementById('earthCanvas');
-  var gl = canvas.getContext('webgl', {alpha:true, antialias:true});
+  // Keep the last frame visible in WebKit while the carousel is idle.
+  var gl = canvas.getContext('webgl', {alpha:true, antialias:false, preserveDrawingBuffer:true});
   var markers = [], D = 0, earthReady = false, earthLon = 121.47;
   var earthImage = new Image();
   var fallback = null;
   if (!gl) {
     fallback = document.createElement('img');
     fallback.style.cssText = 'width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2);border-radius:50%;';
+    fallback.alt='';
     canvas.replaceWith(fallback);
   }
   function shader(type, code) {
@@ -526,12 +561,20 @@ html.day body[data-page=projects] #universe-background{display:none}
   new MutationObserver(()=>drawEarth(earthLon)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   function buildGlobe(){
     D = document.getElementById('globeWrap').clientWidth;
-    canvas.width = canvas.height = Math.round(D*Math.min(window.devicePixelRatio||1,2));
-    if(gl) gl.viewport(0,0,canvas.width,canvas.height);
+    canvas.width = canvas.height = Math.min(1500, Math.round(D*Math.min(window.devicePixelRatio||1,2)));
+    if(gl){
+      gl.viewport(0,0,canvas.width,canvas.height);
+      // Only the top 42% of the sphere is on-screen.
+      gl.enable(gl.SCISSOR_TEST);
+      const visibleHeight=Math.ceil(canvas.height*.43);
+      gl.scissor(0,canvas.height-visibleHeight,canvas.width,visibleHeight);
+    }
     var layer = document.getElementById('earthMarkers'); layer.innerHTML=''; markers=[];
     projects.forEach(function(p,i){
-      if(!hasCoordinates(p)){markers.push(null);return;}
+      if(!gl || !hasCoordinates(p)){markers.push(null);return;}
       var m=document.createElement('button'); m.className='marker';m.type='button';
+      // The same projects are keyboard accessible via the gallery. Never tab to a dot beneath the viewport.
+      m.tabIndex=-1;
       m.setAttribute('aria-label','Select '+p.name+', '+p.mapLabel);m.title=p.name;
       m.addEventListener('click',function(e){
         finishEntrance();clearTimeout(snapTimer);didDrag=false;
@@ -540,7 +583,7 @@ html.day body[data-page=projects] #universe-background{display:none}
           return item.marker && item.marker.style.display!=='none' && Math.hypot(parseFloat(item.marker.style.left)-parseFloat(m.style.left),parseFloat(item.marker.style.top)-parseFloat(m.style.top))*D/100<14;
         }).map(function(item){return item.index;});
         var selected=nearby.indexOf(Math.round(targetScroll/STEP));
-        targetScroll=(e.detail===0?i:nearby[(selected+1)%nearby.length])*STEP;
+        targetScroll=(e.detail===0?i:nearby[(selected+1)%nearby.length])*STEP; animate();
       });
       m.addEventListener('wheel',function(e){e.preventDefault();track.dispatchEvent(new WheelEvent('wheel',{deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode,cancelable:true}));},{passive:false});
       m.innerHTML='<span class="ring"></span><span class="core"></span><span class="marker-label"></span>';
@@ -579,7 +622,7 @@ html.day body[data-page=projects] #universe-background{display:none}
 
   function entranceEase(v){ return 1-Math.pow(1-clamp(v,0,1),3); }
   function finishEntrance(){
-    if(introProgress<1){introProgress=1;introElapsed=1800;render();}
+    if(introProgress<1){introProgress=1;render();}
   }
   function render(){
     var raw = currentScroll / STEP;
@@ -601,19 +644,19 @@ html.day body[data-page=projects] #universe-background{display:none}
       var p = projects[current];
       capName.textContent = p.name;
       var place=p.loc || [p.city,p.country].filter(value=>value && value!=='-' && value!=='—').join(', ') || '-';
-      capLoc.textContent = place + ' — ' + p.type;
+      capLoc.textContent = [place, p.type].filter(value => value && value !== '-' && value !== '—').join(' — ');
       countEl.textContent = String(current+1).padStart(2,'0') + ' / ' + String(projects.length).padStart(2,'0');
       hudCountry.textContent = p.country.toUpperCase();
       hudSite.textContent = '\u203A ' + p.name.toUpperCase();
       hudGps.textContent = hasCoordinates(p) ? 'GPS: ' + p.lat.toFixed(6) + ', ' + p.lon.toFixed(6) : 'GPS: -';
-      locationName.textContent = place;
-      locationGps.textContent = hasCoordinates(p) ? 'GPS  ' + Math.abs(p.lat).toFixed(4) + '° ' + (p.lat>=0?'N':'S') + '  /  ' + Math.abs(p.lon).toFixed(4) + '° ' + (p.lon>=0?'E':'W') : 'GPS  -';
+      locationName.textContent = place==='-' ? '' : place;
+      locationGps.textContent = hasCoordinates(p) ? 'GPS  ' + Math.abs(p.lat).toFixed(4) + '° ' + (p.lat>=0?'N':'S') + '  /  ' + Math.abs(p.lon).toFixed(4) + '° ' + (p.lon>=0?'E':'W') : '';
     }
 
     document.getElementById('earthMarkers').style.opacity = clamp((introProgress-.45)/.55,0,1);
     var cards = track.children;
-    var cardHeight = Math.max.apply(null, Array.from(cards, function(card){ return card.offsetHeight; })) || CARD_W*1.25+42;
-    var globeGap = window.innerWidth<=640 ? 46 : 76;
+    var cardHeight = CARD_W*1.25;
+    var globeGap = stageHeight<=540 ? 58 : stageWidth<=640 ? 46 : 76;
     var innerRadius = D/2 + globeGap;
     var radius = innerRadius + cardHeight/2;
     var angleStep = 2*Math.atan((CARD_W/2+GAP/2)/innerRadius);
@@ -626,42 +669,52 @@ html.day body[data-page=projects] #universe-background{display:none}
       var op = Math.max(.42,1-abs*.18);
       var spread=entranceEase(introProgress);
       var spreadAngle=arcAngle;
-      var centerY=(window.innerHeight || track.clientHeight || 800)+D*.08;
+      var centerY=stageHeight+D*.08;
       var x=radius*Math.sin(spreadAngle);
       var y=centerY-radius*Math.cos(spreadAngle)+26*(1-spread);
+      if(!visible && cards[i].hidden) continue;
+      cards[i].hidden=!visible;
       cards[i].style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotate('+(spreadAngle*180/Math.PI)+'deg) scale('+(scale*(.88+.12*spread))+')';
       cards[i].style.opacity = visible ? op*(.12+.88*spread) : 0;
       cards[i].style.pointerEvents = visible ? 'auto' : 'none';
       cards[i].classList.toggle('is-selected', i===nearest);
-      cards[i].setAttribute('aria-pressed', String(i===nearest));
+      if (cards[i].tabIndex !== (i===nearest ? 0 : -1)) {
+        cards[i].tabIndex=i===nearest ? 0 : -1;
+        cards[i].setAttribute('aria-pressed', String(i===nearest));
+      }
       cards[i].style.zIndex = String(1000 - Math.round(abs*10));
     }
   }
 
   var lastTime = 0, snapTimer, didDrag = false, velocity = 0, lastX = 0, lastMoveTime = 0;
   var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var introElapsed=0, introProgress=reducedMotion?1:0;
-  function snap(){ targetScroll = clamp(Math.round(targetScroll/STEP)*STEP,0,maxScroll); }
+  var introStarted=performance.now(), introProgress=reducedMotion?1:0, frame=0;
+  function animate(){
+    if(!frame) frame=requestAnimationFrame(loop);
+  }
+  function snap(){ targetScroll = clamp(Math.round(targetScroll/STEP)*STEP,0,maxScroll); animate(); }
   function loop(time){
     var dt = Math.min(40, time-(lastTime||time-16)); lastTime=time;
     var introWasActive=introProgress<1;
-    if(introWasActive){introElapsed+=dt;introProgress=Math.min(1,introElapsed/1800);}
+    frame=0;
+    if(introWasActive)introProgress=clamp((time-introStarted)/1800,0,1);
     var previousScroll=currentScroll;
     currentScroll += (targetScroll-currentScroll) * (reducedMotion?1:1-Math.exp(-dt/(dragging?35:100)));
     if(Math.abs(targetScroll-currentScroll)<.05) currentScroll=targetScroll;
-    if(introWasActive || currentScroll!==previousScroll) render(); requestAnimationFrame(loop);
+    if(introWasActive || currentScroll!==previousScroll) render();
+    if(introProgress<1 || currentScroll!==targetScroll) animate();
   }
   track.addEventListener('wheel',function(e){
     e.preventDefault(); finishEntrance(); clearTimeout(snapTimer);
     var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
     d*=e.deltaMode===1?16:e.deltaMode===2?track.clientWidth:1;
-    targetScroll=clamp(targetScroll+d*.8,0,maxScroll);
+    targetScroll=clamp(targetScroll+d*.8,0,maxScroll); animate();
     snapTimer=setTimeout(snap,160);
   },{passive:false});
   track.addEventListener('pointerdown',function(e){
     if(e.button!==0) return;
-    pointerCenteredIndex=centeredProjectIndex();
     finishEntrance();
+    pointerCenteredIndex=centeredProjectIndex();
     clearTimeout(snapTimer); dragging=true;didDrag=false;velocity=0;
     dragStartX=lastX=e.clientX;dragStartTarget=currentScroll;targetScroll=currentScroll;lastMoveTime=performance.now();
   });
@@ -671,7 +724,7 @@ html.day body[data-page=projects] #universe-background{display:none}
     if(!didDrag && Math.abs(dx)>5){didDrag=true;track.classList.add('grabbing');track.setPointerCapture(e.pointerId);}
     velocity=.5*velocity+.5*(lastX-e.clientX)/Math.max(1,now-lastMoveTime);
     lastX=e.clientX;lastMoveTime=now;
-    if(didDrag)targetScroll=clamp(dragStartTarget-dx,0,maxScroll);
+    if(didDrag){targetScroll=clamp(dragStartTarget-dx,0,maxScroll); animate();}
   });
   function endDrag(e){
     // Touch capture transfers from a card to the track after the drag threshold.
@@ -688,6 +741,10 @@ html.day body[data-page=projects] #universe-background{display:none}
     if(['ArrowRight','ArrowLeft','Home','End'].indexOf(e.key)<0)return;
     e.preventDefault();finishEntrance();clearTimeout(snapTimer);didDrag=false;
     targetScroll=e.key==='Home'?0:e.key==='End'?maxScroll:clamp((Math.round(targetScroll/STEP)+(e.key==='ArrowRight'?1:-1))*STEP,0,maxScroll);
+    // Move focus and the selected project together, including jumps across the entire orbit.
+    currentScroll=targetScroll;
+    render();
+    track.children[Math.round(targetScroll/STEP)].focus({preventScroll:true});
   });
 
   function init(){
@@ -695,14 +752,16 @@ html.day body[data-page=projects] #universe-background{display:none}
     buildGlobe();
     maxScroll = (projects.length - 1) * STEP;
     render();
-    requestAnimationFrame(loop);
+    animate();
   }
 
-  window.addEventListener('resize', function(){
+  // Mobile browser chrome can resize the dynamic viewport independently of window.resize.
+  new ResizeObserver(function(){
+    if(track.clientHeight===stageHeight && track.clientWidth===stageWidth) return;
     layoutPadding();
     buildGlobe();
     render();
-  });
+  }).observe(track);
 
   init();
 })();
@@ -719,5 +778,5 @@ html.day body[data-page=projects] #universe-background{display:none}
  window.addEventListener('resize',alignProjectHUD);
  document.fonts.ready.then(alignProjectHUD);
 })();
-</script><script src="assets/landing-universe.js?v=projects-stars-20261122"></script></body>
+</script><script src="assets/landing-universe.js?v=7a1d75f1e2"></script></body>
 </html>

@@ -90,7 +90,7 @@
       leaf.dataset.kind = page.kind || 'page';
       leaf.dataset.density = 'soft';
       if (page.slice) leaf.dataset.slice = page.slice;
-      image.src = page.src;
+      if (page.sourceIndex <= 1) image.src = page.src;
       image.alt = (page.alt || page.label || 'Comic page') + (page.slice ? ', ' + page.slice + ' page' : '');
       image.draggable = false;
       image.decoding = 'async';
@@ -140,14 +140,25 @@
     thumbnailPanel.hidden = true;
     thumbnails.setAttribute('aria-expanded', 'false');
     thumbnails.setAttribute('aria-controls', thumbnailPanel.id);
+    // The strip reuses full-size artwork. Defer it until a thumbnail enters view.
+    const thumbnailObserver = window.IntersectionObserver && new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.src = entry.target.dataset.src;
+        observer.unobserve(entry.target);
+      });
+    }, {root: thumbnailPanel, rootMargin: '40px'});
     const thumbnailButtons = sources.map(function (source, i) {
       const button = node('button', 'comic-reader-thumbnail');
       const image = node('img');
       button.type = 'button';
       button.setAttribute('aria-label', (source.label || 'Spread') + ', pages ' + pagination[i]);
-      image.src = source.src;
       image.alt = '';
       image.loading = 'lazy';
+      if (thumbnailObserver) {
+        image.dataset.src = source.src;
+        thumbnailObserver.observe(image);
+      } else image.src = source.src;
       image.draggable = false;
       button.append(image, node('span', 'comic-reader-thumbnail-label', pagination[i]));
       button.addEventListener('click', function () {
@@ -299,7 +310,12 @@
         else button.removeAttribute('aria-current');
       });
       const visible = physical === 0 || physical === pages.length - 1 ? [physical] : [physical, physical + 1];
-      leaves.forEach(function (leaf, i) { leaf.setAttribute('aria-hidden', String(!visible.includes(i))); });
+      leaves.forEach(function (leaf, i) {
+        leaf.setAttribute('aria-hidden', String(!visible.includes(i)));
+        if (Math.abs(pages[i].sourceIndex - index) > 1) return;
+        const image = leaf.querySelector('img');
+        if (!image.hasAttribute('src')) image.src = pages[i].src;
+      });
       status.textContent = (sources[index].label || 'Spread') + ', pages ' + pagination[index];
       if (!busy && fitPending) fitBook();
       [index, index - 1, index + 1].filter(function (i) { return i >= 0 && i < sources.length; }).forEach(function (i) {
@@ -343,7 +359,7 @@
       if (destroyed || !flip || !Number.isInteger(target) || target < 0 || target >= sources.length || target === index) return false;
       if (flip.getState() === 'flipping' || flip.getState() === 'user_fold') return false;
       const physical = pages.findIndex(function (page) { return page.sourceIndex === target; });
-      if (motion.matches || animate === false) flip.turnToPage(physical);
+      if (motion.matches || animate === false || Math.abs(index - target) > 1) flip.turnToPage(physical);
       else flip.flip(physical, 'bottom');
       return true;
     }
@@ -497,6 +513,7 @@
         setExpanded(false);
         destroyed = true;
         observer.disconnect();
+        if (thumbnailObserver) thumbnailObserver.disconnect();
         cancelAnimationFrame(resizeFrame);
         cancelAnimationFrame(stateFrame);
         pendingImages.forEach(function (cancel) { cancel(); });

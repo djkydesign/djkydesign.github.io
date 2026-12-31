@@ -44,6 +44,8 @@
   applyTheme();
 
   document.addEventListener('DOMContentLoaded', () => {
+    const footer = document.querySelector('.editorial-footer');
+    if (footer) footer.textContent = '© ' + Math.max(2026, new Date().getFullYear()) + ' SPO+';
     const button = document.getElementById('site-theme');
     const frame = document.getElementById('jupi-companion');
     function send() {

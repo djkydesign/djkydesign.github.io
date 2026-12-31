@@ -1,7 +1,7 @@
 {
   "slug": "ZZ_261005_Garden of Anthropogenic Wonders",
-  "title": "Garden Of Anthropogenic Wonders",
-  "shortTitle": "Garden Of Anthropogenic Wonders",
+  "title": "Gardens of Anthropogenic Wonders",
+  "shortTitle": "Gardens of Anthropogenic Wonders",
   "location": {
     "city": "Paris",
     "country": "France",
@@ -20,7 +20,7 @@
   ],
   "awards": [
     {
-      "name": "LA+ EXOTIQUE",
+      "name": "LA+ EXOTIQUE Design Ideas Competition",
       "year": 2023,
       "distinction": "Third Prize",
       "url": "https://laplusjournal.com/LA-EXOTIQUE_WINNING-ENTRIES"
@@ -39,7 +39,7 @@
   ],
   "hero": {
     "file": "web/perspective.webp",
-    "alt": "Perspective — Garden of Anthropogenic Wonders",
+    "alt": "Perspective — Gardens of Anthropogenic Wonders",
     "previews": [
       {
         "file": "previews/hero-400.webp",
@@ -64,13 +64,13 @@
   "images": [
     {
       "file": "web/plan.webp",
-      "alt": "Plan — Garden of Anthropogenic Wonders",
+      "alt": "Plan — Gardens of Anthropogenic Wonders",
       "caption": "Plan",
       "description": ""
     },
     {
       "file": "web/perspective-section.webp",
-      "alt": "Perspective Section — Garden of Anthropogenic Wonders",
+      "alt": "Perspective Section — Gardens of Anthropogenic Wonders",
       "caption": "Perspective Section",
       "description": ""
     }

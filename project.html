@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project — SPO+</title>
+<title>Project — SPO+</title><meta name="description" content="Explore the design, site, drawings and team behind this project from SPO+.">
 
 
 <style>
@@ -20,7 +20,7 @@
   html{ scroll-behavior:smooth; color-scheme:light; }
   html:not(.day){ color-scheme:dark; }
   body{
-    font-family:'Inter', -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-family:'DM Sans', sans-serif;
     color:var(--ink);
     background:var(--paper);
     -webkit-font-smoothing:antialiased;
@@ -62,7 +62,7 @@
     border-right:1px solid var(--line);
   }
 
-  .sidebar h2{
+  .sidebar h1{
     font-size:22px; font-weight:600; letter-spacing:-.01em; line-height:1.2; margin-bottom:8px;
   }
   .sidebar .eyebrow{
@@ -147,7 +147,8 @@
 
   .spacer-sm{ height:2px; background:var(--line); margin:0 calc(var(--gutter) * -1); }
 
-  .project-end{ padding:80px 0 120px; border-top:1px solid var(--line); }
+  .layout-caption img[width]{ height:auto; }
+  .project-end{ display:block; text-decoration:none; padding:80px 0 120px; border-top:1px solid var(--line); }
   .project-end .next-label{
     font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey);
     margin-bottom:10px;
@@ -287,7 +288,7 @@
 @media(max-width:600px){.collection-natural-exhibition{width:100%;gap:12px;padding:24px 0;}.collection-natural-exhibition .exhibition-column{gap:12px;}}
 
 </style>
-<link rel="stylesheet" href="assets/site.css?v=dm-local-1"><style>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/DMSans.woff2" crossorigin><link rel="stylesheet" href="assets/site.css?v=a403e552e6"><style>
 :root{--sidebar-w:clamp(480px,38vw,640px)}
 .project-body{grid-template-columns:var(--sidebar-w) minmax(0,1fr)}
 .sidebar{padding-left:40px;padding-right:48px}
@@ -449,7 +450,10 @@ body[data-page=project]{--project-text-width:clamp(340px,30vw,560px);--project-t
 body[data-page=project] .project-body{grid-template-columns:var(--project-text-width) minmax(0,1fr)}
 body[data-page=project] .sidebar{min-width:0;padding:40px var(--project-text-inset) 32px;overflow-y:auto;scrollbar-width:thin}
 body[data-page=project] .sidebar>*{flex-shrink:0;max-width:100%}
-body[data-page=project] .sidebar h2{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+body[data-page=project] .sidebar:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body[data-page=project] .project-end:is(:hover,:focus-visible) h3{color:var(--accent)}
+body[data-page=project] .meta-list a{display:inline-block;scroll-margin-top:var(--nav-h)}
+body[data-page=project] .sidebar h1{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 .project-subtitle{display:block;margin-top:6px;font-size:16px;font-weight:400}
 body[data-page=project] .sidebar .meta-list{width:100%;gap:10px}
 body[data-page=project] .sidebar .meta-item{max-width:100%;overflow-wrap:anywhere}
@@ -482,73 +486,46 @@ body[data-page=project] .content .project-end{border-top:0}
     </filter>
   </svg>
 
-  <header class="site-header"><a class="site-brand site-brand-logo" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO."></a><div class="site-links"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></header>
+  <header class="site-header"><a class="site-brand site-brand-logo" aria-label="SPO+ home" href="index.html"><img class="studio-logo" src="assets/spo-logo.png" width="705" height="733" alt="SPO+"></a><div class="site-links" role="navigation" aria-label="Main"><a href="projects.html">Projects</a><a href="awards.html">Awards</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></header>
 
-  <div class="project-body">
+  <main class="project-body">
 
     <!-- ONE sidebar, sticky from the very top of the page. Everything in
          it except #proj-desc-wrap stays put for the entire scroll. -->
-    <aside class="sidebar">
+    <section class="sidebar" aria-labelledby="proj-title" tabindex="0">
 
       <div class="eyebrow" id="proj-eyebrow"></div>
-      <h2 id="proj-title"></h2>
+      <h1 id="proj-title"></h1>
       <div class="meta-list" id="proj-meta"></div>
 
       <div id="proj-desc-wrap"><p id="proj-desc"></p></div>
 
-    </aside>
+    </section>
 
     <!-- the media stack — first block is always the hero image,
          the rest come from `record.blocks` -->
     <div class="content" id="proj-content"></div>
 
-  </div>
+  </main>
 
-<!-- ============================================================================
-     STANDALONE VERSION: the project data is embedded directly below instead
-     of being loaded from projects-data.js. This file works on its own —
-     double-click it, email it, it doesn't need any other file next to it.
-
-     Trade-off: this is now its OWN copy of the data, separate from the one
-     landing-page.html / projects-page.html read from projects-data.js. If
-     you edit a project here, that edit won't show up on those other pages
-     (and vice versa) unless you copy the change over by hand. Use this file
-     for sending a single page to someone; use the shared-folder version
-     (project.html + projects-data.js) for the real, linked-up site.
-     ============================================================================ -->
-<script src="assets/vendor/page-flip-2.0.7.browser.js?v=20261011-physical-book-2"></script>
-<script src="assets/comic-reader.js?v=book-ratio-20261122"></script>
-<script src="assets/project-content.js?v=project-subtitle-20261206"></script>
+<script src="assets/project-sizes.js?v=6326021c4f"></script>
+<script src="assets/project-content.js?v=737508e240"></script>
 <script>
 (async()=>{
-const PROJECTS = await window.loadStudioProjects();
-
-const TYPES = ["All", "Public Realm", "Residential", "Cultural", "Institutional", "Urban Strategy", "Installation"];
-
-/* =========================================================================
-   Reads `?slug=...` from the URL and looks it up in the shared PROJECTS
-   array (e.g. project.html?slug=tidal-garden). That param is exactly what
-   becomes a Next.js dynamic route segment later ( /work/[slug]/page.jsx ) —
-   only how `record` gets fetched changes, not the renderer below.
-
-   Block types:
-   - hero     : the 4:3 image every project opens with (auto-inserted first)
-   - full     : one full-width image
-   - grid     : a row of N images (cols: 2, 3, or 4)
-   - caption  : one image + a short caption line to its right
-   - quote    : one image + a large pull-quote
-   - offset   : one smaller, indented image with extra breathing room
-   ========================================================================= */
-
-
-if(!PROJECTS.length){ location.replace('projects.html'); return; }
-const slug = new URLSearchParams(location.search).get('slug') || PROJECTS[0].slug;
+const requestedSlug = new URLSearchParams(location.search).get('slug');
+const PROJECTS = await window.loadStudioProjects?.(requestedSlug) || [];
+const slug = requestedSlug || PROJECTS[0]?.slug;
 const record = PROJECTS.find(p => (p.slug === slug || p.aliases?.includes(slug))) ;
-if(!record){ location.replace('projects.html'); return; }
+if(!record){
+  document.title='Project unavailable — SPO+';
+  document.querySelector('#proj-title').textContent='Project unavailable';
+  document.querySelector('#proj-meta').innerHTML='<a href="projects.html">Browse all projects</a><a href="">Retry</a>';
+  return;
+}
 document.body.dataset.projectTheme = record.pageTheme === 'night' ? 'night' : 'day';
 window.dispatchEvent(new CustomEvent('project-theme'));
 const idx = PROJECTS.findIndex(p => p.slug === record.slug);
-const nextRecord = PROJECTS[(idx + 1) % PROJECTS.length];
+const nextRecord = PROJECTS.length > 1 ? PROJECTS[(idx + 1) % PROJECTS.length] : null;
 
 const heroSrc = (record.blocks && record.blocks[0] && record.blocks[0].src) || record.img;
 
@@ -557,16 +534,16 @@ const project = {
   eyebrow: record.type,
   location: record.loc,
   meta: [
-    { label: "Location", value: escapeProjectText(record.loc || "—") },
-    { label: "Project team", value: record.collaborator || "—" },
+    { label: "Location", value: record.loc || "—" },
+    ...(record.collaborator ? [{ label: "Project team", value: record.collaborator }] : []),
     ...(!record.hideAward && (record.awards?.length || (record.award && !["—", "-"].includes(record.award.trim())))
-      ? [{ label: "Award", value: record.awards?.length ? record.awards : record.award }] : []),
+      ? [{ label: record.awards.length > 1 ? "Awards" : "Award", value: record.awards?.length ? record.awards : record.award }] : []),
     { label: "Year",         value: record.year },
     ...(record.instructor ? [{label:"Instructor",value:record.instructor}] : []),
     ...(record.studio ? [{label:"Studio",value:record.studio}] : []),
     ...(record.authorship ? [{label:"Authorship",value:record.authorship}] : []),
     ...(record.competition ? [{ label: "Competition", value: record.competition }] : []),
-    { label: "Keyword",      value: record.kw.join(" / ") }
+    { label: "Keywords",      value: record.kw.join(" / ") }
   ],
   description: record.teaser || record.description,
   story: record.story,
@@ -577,15 +554,15 @@ const project = {
     { type: "hero", src: heroSrc },
     ...(record.blocks && record.blocks.length ? record.blocks.slice(1) : [{ type: "full", src: record.img }])
   ],
-  next: nextRecord.title,
-  nextSlug: nextRecord.slug
+  next: nextRecord?.title,
+  nextSlug: nextRecord?.slug
 };
 
 function renderMeta(list){
   return list.map(m => `
     <div class="meta-item">
       <div class="label">${m.label}</div>
-      <div class="value">${Array.isArray(m.value) ? m.value.map(value => `<div class="award-entry">${renderAwardEntry(value)}</div>`).join('') : m.value}</div>
+      <div class="value">${Array.isArray(m.value) ? m.value.map(value => `<div class="award-entry">${renderAwardEntry(value)}</div>`).join('') : escapeProjectText(m.value)}</div>
     </div>`).join("");
 }
 
@@ -594,7 +571,7 @@ function escapeProjectText(value){
 }
 
 function renderAwardEntry(award){
-  const year = award.year ? " " + award.year : "";
+  const year = award.year && !award.name.includes(String(award.year)) ? " " + award.year : "";
   const text = award.name + year + " — " + award.distinction;
   const primary = renderAwardLink({text, url: award.url});
   return award.additionalLink ? primary + "<br>" + renderAwardLink(award.additionalLink) : primary;
@@ -613,19 +590,28 @@ function renderAwardLink(entry){
   return text;
 }
 
+// Reserve space for deferred media so off-screen images stay off-screen.
+const dimensions = window.projectImageSizes?.[record.slug] || {};
+function sizeAttrs(image) {
+  const pair = dimensions[image.file];
+  return pair ? `width="${pair[0]}" height="${pair[1]}"` : '';
+}
+
 function renderBlock(b){
   switch(b.type){
     case "collection": {
 if(b.kind==='natural-exhibition'){
-  const column=images=>`<div class="exhibition-column">${images.map(image=>`<figure><img src="${image.src}" alt="${escapeProjectText(image.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
+  const column=images=>`<div class="exhibition-column">${images.map(image=>`<figure><img ${sizeAttrs(image)} src="${image.src}" alt="${escapeProjectText(image.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
   return `<section class="block project-collection collection-natural-exhibition">${column(b.images.slice(0,4))}${column(b.images.slice(4))}</section>`;
 }
       const intro=b.introduction;
       const story=intro ? `<section class="project-story project-story-inline" aria-label="${escapeProjectText(intro.title)}"><h3>${escapeProjectText(intro.title)}</h3>${intro.paragraphs.map(text=>`<p>${escapeProjectText(text)}</p>`).join('')}</section>` : '';
-      return story + `<section class="block project-collection collection-${b.kind}">${b.images.map((image,index)=>`<figure><img src="${image.src}" alt="${image.alt || ''}" loading="${b.kind==='material-and-panorama' && index===0 ? 'eager' : 'lazy'}">${image.caption ? `<figcaption>${image.caption}</figcaption>` : ''}</figure>`).join('')}</section>`;
+      return story + `<section class="block project-collection collection-${b.kind}">${b.images.map((image,index)=>`<figure><img ${sizeAttrs(image)} src="${image.src}" alt="${escapeProjectText(image.alt || '')}" loading="${b.kind==='material-and-panorama' && index===0 ? 'eager' : 'lazy'}">${image.caption ? `<figcaption>${image.caption}</figcaption>` : ''}</figure>`).join('')}</section>`;
     }
     case "hero":
-      return `<div class="block layout-hero"><div class="img-wrap"><img src="${b.src}" alt=""></div></div>`;
+      if (['ground-friction','symbiotic-garden'].includes(record.layoutVariant) || document.body.classList.contains('hemp-page')) return '';
+      return `<div class="block layout-hero"><div class="img-wrap"><img src="${b.src}" width="${record.heroWidth}" height="${record.heroHeight}" alt="${escapeProjectText(record.heroAlt || record.title)}" fetchpriority="high"
+        ${record.heroPreviews.length ? `sizes="(max-width:900px) 100vw, 70vw" srcset="${record.heroPreviews.map(v=>v.src.replaceAll(' ','%20')+' '+v.width+'w').join(', ')}"` : ''}></div></div>`;
     case "full":
       return `<div class="block layout-full"><img src="${b.src}" alt=""></div>`;
     case "grid":
@@ -634,7 +620,7 @@ if(b.kind==='natural-exhibition'){
       </div>`;
     case "caption":
       return `<div class="block layout-caption${b.displayScale===2 ? ' plan-enlarged' : ''}">
-        <img src="${b.src}" alt="${b.alt || ''}" loading="lazy">
+        <img ${sizeAttrs(b)} src="${b.src}" alt="${escapeProjectText(b.alt || '')}" loading="lazy">
         <div class="caption">
           <div class="cap-label">${b.label}</div>
           <p>${b.text}</p>
@@ -681,7 +667,7 @@ function renderProject(p){
   }
   document.getElementById("proj-desc").textContent = p.description;
   document.getElementById("proj-meta").innerHTML = renderMeta(p.meta);
-  if(record.webLink?.url){
+  if(record.webLink?.url && !record.awards.some(a => a.url && decodeURI(a.url) === decodeURI(record.webLink.url))){
     try {
       const url=new URL(record.webLink.url);
       if(['https:','http:'].includes(url.protocol)){
@@ -696,19 +682,28 @@ function renderProject(p){
   const bookMarkup=p.book ? '<section id="project-book"></section>' : '';
   const mediaMarkup=!p.book || p.book.placement==='before-images' ? p.blocks.map(renderBlock).join("") : '';
   document.getElementById("proj-content").innerHTML = bookMarkup + mediaMarkup +
-    `<div class="project-end" onclick="location.href='project.html?slug=${p.nextSlug}'">
-       <div class="next-label">Next Project</div><h3>${p.next}</h3>
-     </div>`;
+    `<a class="project-end" href="${p.nextSlug ? 'project.html?slug='+encodeURIComponent(p.nextSlug) : 'projects.html'}">
+       <div class="next-label">${p.nextSlug ? 'Next Project' : 'Projects'}</div>
+       <h3>${escapeProjectText(p.next || 'Browse all projects')}</h3>
+     </a>`;
   if(p.book){
-    window.createComicReader(document.getElementById('project-book'),{
+    const reader=document.getElementById('project-book');
+    Promise.all([
+      import('./assets/vendor/page-flip-2.0.7.browser.js?v=20261011-physical-book-2'),
+      import('./assets/comic-reader.js?v=1d3c62c6cf')
+    ]).then(()=>window.createComicReader(reader,{
       title:p.title,pages:p.book.pages,mode:p.book.mode || 'spreads'
+    })).catch(()=>{
+      // Keep the artwork accessible even if the optional page-turn library fails.
+      reader.className='project-collection';
+      reader.innerHTML=p.book.pages.map(page=>`<img src="${page.src}" alt="${escapeProjectText(page.alt || page.label || p.title)}" width="${page.width}" height="${page.height}" loading="lazy">`).join('');
     });
   }
-  if(p.story){
+  if(p.story?.length){
     const heroWrap=document.querySelector('.layout-hero .img-wrap');
     const hero=document.querySelector('.layout-hero img');
     if(heroWrap) heroWrap.style.aspectRatio='auto';
-    if(hero){hero.style.height='auto';hero.alt=record.heroAlt;}
+    if(hero) hero.style.height='auto';
     const story=document.createElement('section'); story.className='project-story';
     const h=document.createElement('h3'); h.textContent=p.storyTitle && !p.title.endsWith(p.storyTitle) ? p.storyTitle : 'Project narrative'; story.append(h);
     p.story.forEach(text=>{
@@ -731,6 +726,7 @@ function renderProject(p){
     } else document.querySelector('.project-end').before(story);
   }
   document.title = p.title + " — SPO+";
+  document.querySelector('meta[name="description"]').content = record.teaser || p.story[0] || p.title;
 }
 
 renderProject(project);
@@ -750,5 +746,5 @@ window.addEventListener('scroll', onScroll, { passive:true });
 onScroll();
 })();
 </script>
-<script src="assets/site.js?v=project-theme"></script><script src="assets/home-cursor.js?v=shared-point-1"></script></body>
+<script src="assets/site.js?v=4dee0ed198"></script><script src="assets/home-cursor.js?v=shared-point-1"></script></body>
 </html>

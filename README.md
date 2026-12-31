@@ -12,8 +12,12 @@ Website: [thespostudio.com](https://thespostudio.com)
 
 Shared styling and theme controls live in `assets/site.css` and `assets/site.js`.
 
-## Previews
-Active test pages and the `previews/` folder are retained for design experiments. Historical `archive/` files are excluded from the current main branch.
+## Working on the site
+Use a local static server from the repository root. Open each page in both themes, check the 320px layout and test keyboard navigation. Mock the contact form endpoint during development.
+
+The last snapshot containing the old About, Awards, globe and mobile experiments is `ee87882`. Work on prototypes in a separate branch so GitHub Pages does not serve them. Project hero previews under `content/projects/` are production assets.
+
+See [project editing instructions](content/projects/README.md) and [team editing instructions](content/about/README.md).
 
 ## Publishing
 GitHub Pages publishes from the `main` branch, repository root.

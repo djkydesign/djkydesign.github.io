@@ -4,7 +4,7 @@
   "shortTitle": "Anchor",
   "location": {
     "site": "",
-    "city": "Wroclaw",
+    "city": "Wrocław",
     "country": "Poland",
     "coordinates": [
       17.049704,
@@ -25,8 +25,8 @@
   ],
   "summary": "",
   "description": [
-    "The gentrification process in neighborhood is usually indicated as the rising of house prices and an increase in median household income. As the fourth biggest city in Poland, Wroclaw is under gentrification and see a loss of low-income households.",
-    "To build resilience to the gentrifying neighborhood, we designed an affordable house for mix-income residences. By providing multiple plans for different households, we want to explore a way to anchor the low-income people and enhance community life."
+    "Rising housing prices and a changing mix of household incomes can signal gentrification. In Wrocław, Poland, lower-income households are being displaced from their neighborhoods.",
+    "Anchor proposes affordable housing for residents with a range of incomes. A choice of floor plans accommodates different household needs and gives residents more ways to stay in their neighborhood as it changes."
   ],
   "hero": {
     "file": "cover.webp",

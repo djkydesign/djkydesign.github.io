@@ -14,17 +14,18 @@
   "year": 2022,
   "type": "Urban Infrastructure, Landscape Design",
   "collaborators": [
+    "Dingwen Wu",
     "Yanhao Chai"
   ],
   "awards": [
     {
-      "name": "Muse Design Award",
+      "name": "MUSE Design Awards",
       "year": 2024,
       "distinction": "Silver Winner",
       "url": "https://design.museaward.com/winners-info.php?id=26061"
     },
     {
-      "name": "New York Architectural Design Award",
+      "name": "NY Architectural & Interior Design Awards",
       "year": 2024,
       "distinction": "Silver Winner",
       "url": "https://nyarchitectureawards.com/winner-info.php?id=526"
@@ -41,10 +42,10 @@
     "Heat",
     "Topography"
   ],
-  "summary": "Water Afterlife proposed the utilization of waste heat and waste grey water to create landscape and microclimate.",
+  "summary": "Water Afterlife uses waste heat and reclaimed water from a steel plant to create a series of seasonal landscapes in Tianjin.",
   "description": [
-    "This project has focused on the utilization of waste heat and waste grey water to create landscape and microclimate. Huge amount of low-grade heat generated from the Rockcheck steel plant is wasted, and only half of the grey water is collected and recycled. The project proposed a heat corridor, which the waste heat from the factory can be delivered to the adjacent communities. As the temperature drops along the distance, it provides potential to create different microclimates and generate programs. In terms of the water treatment, we developed the water canals based on the existing, where stormwater is collected and purified before it flows into the river.",
-    "The project has chosen three sites with different context, one at the riverfront, one in the center of community and one surrounded by farmlands. In these sites, the heat corridor and the water canals meet up together. We developed seasonal landscape with the recovered heat and reclaimed water."
+    "The Rockcheck steel plant in Tianjin releases large amounts of low-grade heat and recycles only half of its greywater. Water Afterlife proposes a heat corridor that carries waste heat from the plant to nearby communities. As the temperature falls along the route, the corridor creates a series of microclimates that support different activities. A network of canals collects and purifies stormwater before it reaches the river.",
+    "The heat corridor and the canals meet at three sites along the route. One lies on the riverfront, one in the heart of a neighborhood, and one among farm fields. Each uses recovered heat and reclaimed water to create a landscape that changes with the seasons."
   ],
   "hero": {
     "file": "Section Perspective-1.jpg",

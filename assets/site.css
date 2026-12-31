@@ -1,6 +1,6 @@
-@font-face{font-family:'DM Sans';src:url('./fonts/DMSans.ttf') format('truetype');font-style:normal;font-weight:100 1000;font-display:swap}
-@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-Italic.ttf') format('truetype');font-style:italic;font-weight:100 1000;font-display:swap}
-:root{--bg:#000;--ink:#eeece5;--ink-dim:#9aa19d;--ink-faint:#777f79;--paper:#000;--grey:#9aa19d;--muted:#9aa19d;--line:#ffffff24;--accent:#c0ed65;--mono:'JetBrains Mono',monospace;--nav-h:80px}html.day{--bg:#fff;--paper:#fff;--ink:#202522;--ink-dim:#59625c;--ink-faint:#69716c;--grey:#68706a;--muted:#68706a;--line:#20252228}html,body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif}body.day{--bg:#fff;--ink:#202522;--line:#20252228}.site-header{height:80px!important;min-height:80px;padding:0 34px!important;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)!important;background:var(--bg)!important;position:relative;z-index:40}.site-brand{font:500 14px 'Space Grotesk',sans-serif!important;color:var(--ink)!important;text-decoration:none;letter-spacing:.02em}.site-links{display:flex;align-items:center;gap:25px}.site-links a{font:11px 'Space Grotesk',sans-serif;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase}.site-links a[aria-current]{color:var(--ink)}#site-theme{font:10px var(--mono);padding:8px 12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}h1,h2,h3,.logo,#headline h1,#hc-word{font-family:'Space Grotesk',sans-serif!important}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}body[data-page=home] #stage{background:var(--bg)!important}body[data-page=home] .site-header{position:absolute;inset:0 0 auto}#headline h1,#headline p,#hover-card,#hc-word,.result-title{color:var(--ink)!important}#hover-card,#results-panel{background:var(--bg)!important;border-color:var(--line)!important}body[data-page=project] .site-header{position:fixed;top:0;width:100%}body[data-page=project] .sidebar{background:var(--bg)}body[data-page=project] .mark-small{background:var(--ink)}body[data-page=project] .mark-small svg path{fill:var(--bg)}body[data-page=project] .label{font-family:var(--mono)}body[data-page=project] .img-wrap{background:var(--bg)}html:not(.day) body[data-page=project] .project-end{background:var(--bg);color:var(--ink)}.caption{pointer-events:auto!important}@media(max-width:640px){.site-header{padding:0 16px!important;height:72px!important;min-height:72px}.site-brand{font-size:12px!important}.site-links{gap:12px}.site-links a{font-size:9px}#site-theme{font-size:9px;padding:7px}:root{--nav-h:72px}}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans.woff2') format('woff2'),url('./fonts/DMSans.ttf') format('truetype');font-style:normal;font-weight:100 1000;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-Italic.woff2') format('woff2'),url('./fonts/DMSans-Italic.ttf') format('truetype');font-style:italic;font-weight:100 1000;font-display:swap}
+:root{--bg:#000;--ink:#eeece5;--ink-dim:#9aa19d;--ink-faint:#777f79;--paper:#000;--grey:#9aa19d;--muted:#9aa19d;--line:#ffffff24;--accent:#c0ed65;--mono:'DM Sans',sans-serif;--nav-h:80px}html.day{--bg:#fff;--paper:#fff;--ink:#202522;--ink-dim:#59625c;--ink-faint:#69716c;--grey:#68706a;--muted:#68706a;--line:#20252228}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}body.day{--bg:#fff;--ink:#202522;--line:#20252228}.site-header{box-sizing:border-box;height:80px!important;min-height:80px;padding:0 34px!important;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)!important;background:var(--bg)!important;position:relative;z-index:40}.site-brand{font:500 14px 'DM Sans',sans-serif!important;color:var(--ink)!important;text-decoration:none;letter-spacing:.02em}.site-links{display:flex;align-items:center;gap:25px}.site-links a{display:inline-flex;align-items:center;min-height:28px;font:11px 'DM Sans',sans-serif;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase}.site-links a[aria-current]{color:var(--ink)}#site-theme{font:10px var(--mono);padding:8px 12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}h1,h2,h3,.logo,#headline h1,#hc-word{font-family:'DM Sans',sans-serif!important}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}body[data-page=home] #stage{background:var(--bg)!important}body[data-page=home] .site-header{position:absolute;inset:0 0 auto}#headline h1,#headline p,#hover-card,#hc-word,.result-title{color:var(--ink)!important}#hover-card,#results-panel{background:var(--bg)!important;border-color:var(--line)!important}body[data-page=project] .site-header{position:fixed;top:0;width:100%}body[data-page=project] .sidebar{background:var(--bg)}body[data-page=project] .mark-small{background:var(--ink)}body[data-page=project] .mark-small svg path{fill:var(--bg)}body[data-page=project] .label{font-family:var(--mono)}body[data-page=project] .img-wrap{background:var(--bg)}html:not(.day) body[data-page=project] .project-end{background:var(--bg);color:var(--ink)}.caption{pointer-events:auto!important}@media(max-width:640px){.site-header{padding:0 16px!important;height:72px!important;min-height:72px}.site-brand{font-size:12px!important}.site-links{gap:12px}.site-links a{font-size:9px}#site-theme{font-size:9px;padding:7px}:root{--nav-h:72px}}
 /* Keep the complete navigation readable on narrow phones. */
 @media(max-width:480px){.site-header{flex-wrap:wrap;height:auto!important;min-height:88px;padding-top:12px!important;padding-bottom:12px!important;gap:10px}.site-links{width:100%;justify-content:space-between;gap:10px}:root{--nav-h:88px}}
 
@@ -12,16 +12,16 @@
 ::-moz-selection{background:#c0ed65!important;color:#202522!important;text-shadow:none!important}
 input::selection,textarea::selection{background:#c0ed65!important;color:#202522!important}
 
-/* Shared sans-serif typography; landing statement retains its own typeface. */
-:root{--mono:'Space Grotesk',sans-serif}
-html body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,span,div,li,dt,dd,small,figcaption){font-family:'Space Grotesk',sans-serif!important}
-body[data-page=home] #headline .studio-statement{font-family:'Roboto Condensed',sans-serif!important;font-size:clamp(20px,1.8vw,30px);font-weight:700;line-height:1.08;letter-spacing:-.025em;text-transform:uppercase;margin-top:12px}
+/* Shared sans-serif typography. */
+:root{--mono:'DM Sans',sans-serif}
+html body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,label,span,div,li,dt,dd,small,figcaption){font-family:'DM Sans',sans-serif!important}
+body[data-page=home] #headline .studio-statement{font-family:'DM Sans',sans-serif!important;font-size:clamp(20px,1.8vw,30px);font-weight:700;line-height:1.08;letter-spacing:-.025em;text-transform:uppercase;margin-top:12px}
 body[data-page=home] #headline h1{font-size:clamp(26px,2.2vw,40px);font-weight:500;line-height:1.05;letter-spacing:-.04em;text-transform:none}
 
 /* Shared editorial type scale: page titles, section headings, and reading text. */
 :root{--type-title:clamp(52px,6.5vw,94px);--type-body:15px;--type-leading:1.85}
-html body[data-page] :is(.awards-title,#studio-title,#contact-title){font-family:'Space Grotesk',sans-serif!important;font-size:var(--type-title)!important;font-weight:400!important;line-height:1.05!important;letter-spacing:-.055em!important}
-html body[data-page] :is(.team-heading h2,.office h2,#inquiries-title){font-family:'Space Grotesk',sans-serif!important;font-size:32px!important;font-weight:400!important;line-height:1.15!important;letter-spacing:-.035em!important}
+html body[data-page] :is(.awards-title,#studio-title,#contact-title){font-family:'DM Sans',sans-serif!important;font-size:var(--type-title)!important;font-weight:400!important;line-height:1.05!important;letter-spacing:-.055em!important}
+html body[data-page] :is(.team-heading h2,.office h2,#inquiries-title){font-family:'DM Sans',sans-serif!important;font-size:32px!important;font-weight:400!important;line-height:1.15!important;letter-spacing:-.035em!important}
 html body[data-page] :is(.studio-copy p,.studio-copy p:first-child,.contact-intro p,.team-bio p,.bio p,.office-intro,.office-details p:not(.section-label),.contact-locations p,.narrative p){font-size:var(--type-body)!important;line-height:var(--type-leading)!important;letter-spacing:0!important}
 
 html body[data-page=home] #headline{max-width:min(620px,calc(100vw - 48px))}
@@ -37,14 +37,13 @@ html body[data-page] :is(.editorial-bio p,.team-reader .team-bio p,.project-link
 html body[data-page] :is(.label,.loc,.eyebrow,.award-organization,.cap-label,.team-role,figcaption){font-size:11px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:.025em!important;text-transform:none!important}
 html body[data-page] :is(.editorial-person h3,.team-reader h3){font-size:22px!important;font-weight:500!important;line-height:1.25!important;letter-spacing:-.02em!important}
 /* Shared title origin across About, Awards, and Contact. */
-html body:is([data-page=about],[data-page=awards],[data-page=contact]) main{width:100%;max-width:1440px;margin:0 auto;padding:80px 64px 96px;box-sizing:border-box}
+html body:is([data-page=about],[data-page=awards],[data-page=contact]) main{width:100%;max-width:2400px;margin:0 auto;padding:clamp(48px,6vw,140px) 6vw 100px;box-sizing:border-box}
 html body[data-page=about] .studio{padding-top:0!important;align-items:start}
 html body[data-page=about] .studio-copy{padding-top:0}
 html body[data-page=contact] .contact-intro{padding-top:0!important;align-items:start;grid-template-columns:44% minmax(0,1fr);gap:50px}
 html body[data-page] :is(#studio-title,#contact-title,.awards-title){margin:0!important}
 html body[data-page] :is(#studio-title,#contact-title,.awards-title) span{color:var(--accent)}
-@media(max-width:800px){html body:is([data-page=about],[data-page=awards],[data-page=contact]) main{padding:56px 28px 72px}}
-@media(max-width:600px){html body:is([data-page=about],[data-page=awards],[data-page=contact]) main{padding:40px 22px 56px}html body[data-page=contact] .contact-intro{grid-template-columns:1fr;gap:32px}}
+@media(max-width:760px){html body:is([data-page=about],[data-page=awards],[data-page=contact]) main{padding:40px 22px 56px}html body[data-page=contact] .contact-intro{grid-template-columns:1fr;gap:32px}}
 /* Shared footer only for Awards, About, and Contact. */
 html body:is([data-page=awards],[data-page=about],[data-page=contact]) .editorial-footer{display:flex;flex-direction:row;justify-content:center;align-items:center;width:100%;box-sizing:border-box;border-top:1px solid var(--line);padding:26px 24px;margin:0;text-align:center;color:var(--muted);font-size:10px;line-height:1.8;letter-spacing:0}
 @media(max-width:600px){html body:is([data-page=awards],[data-page=about],[data-page=contact]) .editorial-footer{padding:22px 24px}}
@@ -81,25 +80,8 @@ html:root body[data-page=contact]:is(body,#main-type-system) :is(.contact-map-ci
 html:root body[data-page=project]:is(body,#main-type-system) .meta-list .label{font-size:12px!important;font-weight:300!important;line-height:1.5!important;letter-spacing:.08em!important;text-transform:uppercase!important}
 html:root body[data-page=project]:is(body,#main-type-system) .meta-list .value{font-size:15px!important;font-weight:400!important;line-height:1.8!important}
 
-/* VARV wordmark: dense, heavy lettering shared by every main header. */
-html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand{font-family:'DM Sans',sans-serif!important;font-size:24px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.065em!important;text-transform:uppercase!important}
-
-@font-face{font-family:'Chonburi';src:url('fonts/Chonburi-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
-html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand{font-family:'Chonburi',serif!important;font-weight:400!important;letter-spacing:-.025em!important;text-transform:lowercase!important}
-
-/* Crop the approved graphic's presentation margins without altering its artwork. */
-html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand{display:block;position:relative;width:84px;height:19px;overflow:hidden;flex-shrink:0;mix-blend-mode:screen}
-html:root body[data-page] .site-header .site-brand .brand-graphic{position:absolute;width:108px!important;max-width:none!important;height:54px!important;left:-12px;top:-18.6px;filter:invert(1);object-fit:fill}
-html.day body[data-page] .site-header .site-brand{mix-blend-mode:multiply!important}
-html.day body[data-page] .site-header .site-brand .brand-graphic{filter:none}
-
-/* Approved compact uppercase graphic: show only the first specimen wordmark. */
-html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand{width:84px;height:24px}
-html:root body[data-page] .site-header .site-brand .brand-graphic{width:252px!important;height:168px!important;left:-25.6px;top:-36.7px;filter:none}
-html.day body[data-page] .site-header .site-brand .brand-graphic{filter:invert(1)}
-/* Studio wordmark */
-html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand .brand-wordmark{font-family:"DM Sans",sans-serif!important;font-size:24px!important;font-weight:900!important;letter-spacing:-.06em!important;line-height:1!important;text-transform:none!important}
-
+html:root body[data-page] .site-header .site-brand-logo{display:block;flex-shrink:0;mix-blend-mode:screen}
+html.day body[data-page] .site-header .site-brand-logo{mix-blend-mode:multiply}
 /* Blend the supplied logo's background into the header in either theme. */
 .site-brand-logo .studio-logo {
   display: block;
@@ -114,9 +96,16 @@ html:root body[data-page]:is(body,#main-type-system) .site-header .site-brand.si
 html.day .site-brand-logo .studio-logo {
   filter: grayscale(1) contrast(1.4) invert(1);
 }
-@media (max-width: 480px) {
-  :root:has(.site-brand-logo) { --nav-h: 103px; }
-  .site-header:has(.site-brand-logo) { min-height: var(--nav-h); }
+@media (max-width:480px) {
+  :root { --nav-h:103px }
+  .site-header { min-height:var(--nav-h) }
+}
+@media (max-width:370px) {
+  .site-header .site-links { gap:6px }
+  html:root body[data-page]:is(body,#main-type-system) .site-header .site-links a {
+    font-size:13px!important;
+    letter-spacing:.055em;
+  }
 }
 
 /* Daylight palette shared with Awards */
